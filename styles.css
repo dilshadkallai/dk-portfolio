@@ -46,7 +46,9 @@ a{color:inherit;text-underline-offset:.22em;text-decoration-thickness:1px}
 .hero h1 em{font-style:normal}
 @media(min-width:761px){.hero h1 em{display:block}}
 .hero h1 .on{visibility:visible;opacity:1;translate:0 0;transition:opacity .4s .2s,translate .55s .2s var(--ease),visibility 0s .2s}
-.who{padding:clamp(16px,1.8vw,28px) var(--pad) clamp(28px,3vw,48px);font-size:clamp(18px,1.55vw,24px);line-height:1.4}
+.intro{display:flex;justify-content:space-between;align-items:center;gap:20px clamp(32px,6vw,96px);padding:clamp(18px,1.9vw,30px) var(--pad) clamp(28px,2.8vw,44px)}
+.who{max-width:33em;font-size:clamp(18px,1.55vw,24px);line-height:1.4;text-wrap:pretty}
+.acts1{flex:none;display:flex;flex-wrap:wrap;align-items:center;gap:8px 28px}
 .day{--wide:clamp(224px,21.5vw,400px);--act:0;position:relative;flex:1;min-height:clamp(340px,44vh,560px);display:flex}
 .strip{flex:1;display:flex;overflow:hidden;cursor:ew-resize;touch-action:pan-y;user-select:none;-webkit-user-select:none;background:linear-gradient(90deg,var(--h0),var(--h5) 20%,var(--h7) 30%,var(--h12) 52%,var(--h18) 76%,var(--h20) 85%,var(--h23))}
 .strip:focus-visible{outline-offset:-6px;outline-color:#fff}
@@ -288,6 +290,7 @@ a.card:hover .win{translate:0 -10px}
 
 @media(max-width:900px){
   .how,.fix{grid-template-columns:1fr}
+  .intro{display:block}.acts1{margin-top:20px}
   .fix{row-gap:0}.fix .say{display:contents}.fix .stage{margin-top:clamp(56px,9vw,80px)}.fix .done{order:1}
   .post{grid-template-columns:1fr auto}.post p{grid-area:2/1/3/3}
   .card{aspect-ratio:4/5}
