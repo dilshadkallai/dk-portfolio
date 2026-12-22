@@ -31,6 +31,7 @@ a{color:inherit;text-underline-offset:.22em;text-decoration-thickness:1px}
 .skip{position:absolute;left:-999px;top:8px;z-index:9;background:var(--ink);color:#fff;padding:12px 18px}
 .skip:focus{left:8px}
 [hidden]{display:none!important}
+@media screen{.wait{opacity:0}}   /* set by main.js until a part scrolls into view */
 
 /* nav */
 .nav{display:flex;justify-content:space-between;align-items:center;height:72px;padding:0 var(--pad);font-size:16px;position:relative}

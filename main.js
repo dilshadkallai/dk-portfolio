@@ -290,3 +290,26 @@ if (window.Lenis && !calm) {
   new Lenis({ autoRaf: true, anchors: true, stopInertiaOnNavigate: true });
   $('.skip').addEventListener('click', e => e.stopPropagation());   // keyboard users get there at once
 }
+
+/* 10. Reveal, in the Work section only: the title and cards fade in while sliding from left to right.
+       Cards that arrive together go one after another, leftmost first.
+       Anything already on screen when the page opens stays put. Off for people who ask for less motion. */
+const REVEAL = { from: -60, ms: 1000, gap: 110 };   // px to the left, how long, wait between neighbours
+if (!calm && 'IntersectionObserver' in window) {
+  const parts = document.querySelectorAll('.work h2, .card');
+  const from = Math.max(REVEAL.from, innerWidth * -.12);
+  const seen = new IntersectionObserver(entries => {
+    const left = e => e.boundingClientRect.left, top = e => e.boundingClientRect.top;
+    entries.filter(e => {
+      if (e.isIntersecting) return true;
+      if (e.boundingClientRect.bottom < 0) { e.target.classList.remove('wait'); seen.unobserve(e.target); }   // jumped past it
+      return false;
+    }).sort((a, b) => top(a) - top(b) || left(a) - left(b)).forEach((e, i) => {
+      seen.unobserve(e.target);
+      e.target.classList.remove('wait');
+      e.target.animate([{ opacity: 0, translate: from + 'px 0' }, { opacity: 1, translate: '0 0' }],
+        { duration: REVEAL.ms, delay: i * REVEAL.gap, easing: 'cubic-bezier(.22,.8,.3,1)', fill: 'backwards' });
+    });
+  }, { threshold: .15 });
+  parts.forEach(p => { if (p.getBoundingClientRect().top > innerHeight) { p.classList.add('wait'); seen.observe(p); } });
+}
