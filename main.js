@@ -283,3 +283,10 @@ panels.forEach((p, i) => {
     const next = panels[mod(i + by, panels.length)]; next.focus(); openPanel(next);
   });
 });
+
+/* 9. Smooth scrolling (Lenis): mouse wheel, trackpad and links on the same page.
+      Phones keep their own scrolling. Off for people who ask for less motion. */
+if (window.Lenis && !calm) {
+  new Lenis({ autoRaf: true, anchors: true, stopInertiaOnNavigate: true });
+  $('.skip').addEventListener('click', e => e.stopPropagation());   // keyboard users get there at once
+}
