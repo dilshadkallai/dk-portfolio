@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dilshad Kallai, product designer and developer</title>
+<meta name="claude:search" content="Portfolio of Dilshad Kallai, a lead product designer and developer in Kerala, India. The page is built around one day in Kerala, drawn as 24 sky-coloured columns with a live clock and the time in other cities.">
+<meta name="description" content="Portfolio of Dilshad Kallai, a lead product designer and developer in Kerala, India. The page is built around one day in Kerala, drawn as 24 sky-coloured columns with a live clock and the time in other cities.">
+<meta property="og:title" content="Dilshad Kallai, product designer and developer">
+<meta property="og:description" content="Portfolio of Dilshad Kallai, a lead product designer and developer in Kerala, India. The page is built around one day in Kerala, drawn as 24 sky-coloured columns with a live clock and the time in other cities.">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 4 4'%3E%3Cpath fill='%231C2656' d='M0 0h1v4H0z'/%3E%3Cpath fill='%235AA3E6' d='M1 0h1v4H1z'/%3E%3Cpath fill='%23F08A5D' d='M2 0h2v4H2z'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/host-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav">
+  <a class="name" href="index.html">Dilshad Kallai</a>
+  <button class="menu" type="button" aria-expanded="false" aria-controls="links">Menu</button>
+  <nav id="links" aria-label="Main">
+    <a href="index.html#work">Work</a>
+    <a href="blog.html">Blog</a>
+    <a href="about.html">About</a>
+    <a data-link="resume" href="#contact">Résumé</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+<main id="main">
+<section class="hero">
+  <!-- One headline shows at a time, chosen in main.js by the hour in Kerala.
+       The city in "Good morning" is whichever one is having its morning, and each city has its own question: edit those at the top of main.js. -->
+  <h1>
+    <span data-line="somewhere" class="on">It’s always morning somewhere. What shall we make clearer?</span>
+    <span data-line="morning">Good morning, <b>London</b>. <em>Need a brochure worth reading?</em></span>
+    <span data-line="asleep">I’m asleep. My work is up, all over the world.</span>
+    <span data-line="kerala">Morning in Kerala. What’s confusing people today?</span>
+  </h1>
+  <p class="who">I’m Dilshad Kallai, a lead product designer in Kerala, India. I design and develop what you need, wherever in the world you are.</p>
+  <div class="day">
+    <div class="strip"></div>
+    <span class="tip">Drag across the day</span>
+    <button class="back" type="button" hidden>Back to now</button>
+  </div>
+</section>
+
+<section class="work" id="work">
+  <h2>Work</h2>
+  <!-- Four cards, four times of day: morning, midday, dusk, night -->
+  <div class="grid">
+    <a class="card morning" href="https://gipartnersofil.com/">
+      <div class="art"><div class="win"><i></i><img src="images/gi-partners.webp" width="1554" height="822" loading="lazy" alt="GI Partners of Illinois home page: Partnering for Better Health, over the Chicago skyline"></div></div>
+      <div class="txt">
+        <p class="meta">GI Partners of Illinois, healthcare website</p>
+        <h3>Find the right gut doctor in Chicago.</h3>
+        <p>Booking, finding a doctor and paying a bill each get their own way in. <span class="go">Visit the site</span></p>
+      </div>
+    </a>
+    <a class="card midday" href="https://cannect.ca/">
+      <div class="art"><div class="win"><i></i><img src="images/cannect.webp" width="1540" height="784" loading="lazy" alt="Cannect home page: Your best chance to get the most capital at the lowest mortgage rate"></div></div>
+      <div class="txt">
+        <p class="meta">Cannect, mortgage website</p>
+        <h3>A mortgage site that starts with the rate.</h3>
+        <p>Can I get a good one, and how fast? Borrowers ask that first, so the page answers it first. <span class="go">Visit the site</span></p>
+      </div>
+    </a>
+    <a class="card dusk" href="lifelong-health.html">
+      <div class="art"><div class="win"><i></i><img src="images/lifelong-health.webp" width="1554" height="838" loading="lazy" alt="Lifelong Health home page: Simple Steps, Extraordinary Results, half on white and half over a beach at sunrise"></div></div>
+      <div class="txt">
+        <p class="meta">Lifelong Health, clinic website</p>
+        <h3>A clinic you join, explained calmly.</h3>
+        <p>Patients become members here. The site is slow and quiet, so a new idea has room. <span class="go">Read the case study</span></p>
+      </div>
+    </a>
+    <div class="card dark">
+      <div class="art"><div class="town" aria-hidden="true"></div></div>
+      <div class="txt">
+        <p class="meta">Fortune City, my own app idea</p>
+        <h3>Log a coffee, grow a city.</h3>
+        <p>A finance app that plays like a city builder. I built it as an interactive prototype.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="make" id="make">
+  <h2>What I design and develop</h2>
+  <div class="panels">
+    <button class="panel on" type="button" aria-expanded="true" style="--c:var(--h6)">
+      <span class="tab">UI/UX</span>
+      <span class="open"><svg viewBox="0 0 400 260" aria-hidden="true"><rect x="10" y="55" width="96" height="150" rx="8" fill="#fff"/><rect x="22" y="70" width="50" height="8" rx="0" fill="#11152B"/><rect x="22" y="86" width="72" height="5" rx="0" fill="#D9DCE5"/><rect x="22" y="97" width="60" height="5" rx="0" fill="#D9DCE5"/><rect x="22" y="168" width="72" height="22" rx="3" fill="#F08A5D"/><rect x="152" y="55" width="96" height="150" rx="8" fill="#fff"/><rect x="164" y="70" width="72" height="50" rx="3" fill="#F3CD94"/><rect x="164" y="132" width="72" height="5" rx="0" fill="#D9DCE5"/><rect x="164" y="143" width="48" height="5" rx="0" fill="#D9DCE5"/><rect x="164" y="168" width="72" height="22" rx="3" fill="#F08A5D"/><rect x="294" y="55" width="96" height="150" rx="8" fill="#fff"/><circle cx="342" cy="110" r="24" fill="#5AA3E6"/><path d="M331 110l8 8 14-15" fill="none" stroke="#fff" stroke-width="5"/><rect x="312" y="150" width="60" height="7" rx="0" fill="#11152B"/><rect x="320" y="165" width="44" height="5" rx="0" fill="#D9DCE5"/><path d="M112 130h30m-9-8 9 8-9 8M254 130h30m-9-8 9 8-9 8" fill="none" stroke="#11152B" stroke-width="3"/></svg><b>UI/UX</b><span>User flows, wireframes and prototypes, then the finished screens.</span></span>
+    </button>
+    <button class="panel" type="button" aria-expanded="false" style="--c:var(--h7)">
+      <span class="tab">Websites</span>
+      <span class="open"><svg viewBox="0 0 400 260" aria-hidden="true"><rect x="20" y="22" width="360" height="216" rx="8" fill="#fff"/><circle cx="37" cy="38" r="4" fill="#F08A5D"/><circle cx="51" cy="38" r="4" fill="#F3CD94"/><circle cx="65" cy="38" r="4" fill="#5AA3E6"/><rect x="20" y="54" width="360" height="120" rx="0" fill="#5AA3E6"/><circle cx="310" cy="126" r="34" fill="#F3CD94"/><path d="M20 174v-22c60-34 120-30 190-8s120 12 170-6v36z" fill="#4A3470"/><rect x="40" y="76" width="130" height="14" rx="0" fill="#fff"/><rect x="40" y="98" width="92" height="14" rx="0" fill="#fff"/><rect x="40" y="190" width="90" height="7" rx="0" fill="#11152B"/><rect x="40" y="205" width="80" height="5" rx="0" fill="#D9DCE5"/><rect x="40" y="216" width="64" height="5" rx="0" fill="#D9DCE5"/><rect x="158" y="190" width="90" height="7" rx="0" fill="#11152B"/><rect x="158" y="205" width="80" height="5" rx="0" fill="#D9DCE5"/><rect x="158" y="216" width="64" height="5" rx="0" fill="#D9DCE5"/><rect x="276" y="190" width="84" height="30" rx="3" fill="#F08A5D"/></svg><b>Websites</b><span>Pages that answer the visitor’s first question first. Designed, written and developed.</span></span>
+    </button>
+    <button class="panel" type="button" aria-expanded="false" style="--c:var(--h9)">
+      <span class="tab">B2B SaaS</span>
+      <span class="open"><svg viewBox="0 0 400 260" aria-hidden="true"><rect x="20" y="22" width="360" height="216" rx="8" fill="#fff"/><path d="M28 22h52v216H28a8 8 0 0 1-8-8V30a8 8 0 0 1 8-8z" fill="#11152B"/><rect x="34" y="48" width="32" height="6" rx="3" fill="#fff"/><rect x="34" y="70" width="32" height="6" rx="3" fill="#5C6278"/><rect x="34" y="92" width="32" height="6" rx="3" fill="#5C6278"/><rect x="34" y="114" width="32" height="6" rx="3" fill="#5C6278"/><rect x="98" y="42" width="70" height="9" rx="0" fill="#11152B"/><rect x="98" y="64" width="80" height="42" rx="4" fill="#F3F5F9"/><rect x="108" y="74" width="28" height="5" rx="0" fill="#9AA0B4"/><rect x="108" y="86" width="40" height="10" rx="0" fill="#11152B"/><rect x="190" y="64" width="80" height="42" rx="4" fill="#F3F5F9"/><rect x="200" y="74" width="28" height="5" rx="0" fill="#9AA0B4"/><rect x="200" y="86" width="40" height="10" rx="0" fill="#11152B"/><rect x="282" y="64" width="80" height="42" rx="4" fill="#F3F5F9"/><rect x="292" y="74" width="28" height="5" rx="0" fill="#9AA0B4"/><rect x="292" y="86" width="40" height="10" rx="0" fill="#11152B"/><rect x="98" y="164" width="14" height="26" rx="0" fill="#5AA3E6"/><rect x="120" y="152" width="14" height="38" rx="0" fill="#5AA3E6"/><rect x="142" y="160" width="14" height="30" rx="0" fill="#5AA3E6"/><rect x="164" y="142" width="14" height="48" rx="0" fill="#5AA3E6"/><rect x="186" y="148" width="14" height="42" rx="0" fill="#5AA3E6"/><rect x="208" y="134" width="14" height="56" rx="0" fill="#5AA3E6"/><rect x="230" y="140" width="14" height="50" rx="0" fill="#5AA3E6"/><rect x="252" y="120" width="14" height="70" rx="0" fill="#F08A5D"/><rect x="290" y="126" width="74" height="6" rx="0" fill="#D9DCE5"/><rect x="290" y="143" width="60" height="6" rx="0" fill="#D9DCE5"/><rect x="290" y="160" width="68" height="6" rx="0" fill="#D9DCE5"/><rect x="290" y="177" width="52" height="6" rx="0" fill="#D9DCE5"/><rect x="98" y="206" width="264" height="5" rx="0" fill="#D9DCE5"/><rect x="98" y="219" width="200" height="5" rx="0" fill="#D9DCE5"/></svg><b>B2B SaaS</b><span>Dashboards, tables and settings for people who live in them all day.</span></span>
+    </button>
+    <button class="panel" type="button" aria-expanded="false" style="--c:var(--h12)">
+      <span class="tab">Applications</span>
+      <span class="open"><svg viewBox="0 0 400 260" aria-hidden="true"><g transform="rotate(-7 130 135)"><rect x="76" y="10" width="112" height="236" rx="20" fill="#11152B"/><rect x="83" y="17" width="98" height="222" rx="14" fill="#fff"/><rect x="95" y="40" width="54" height="9" rx="0" fill="#11152B"/><circle cx="104" cy="76" r="9" fill="#F08A5D"/><rect x="120" y="69" width="48" height="6" rx="0" fill="#11152B"/><rect x="120" y="80" width="34" height="4" rx="0" fill="#D9DCE5"/><circle cx="104" cy="110" r="9" fill="#F3CD94"/><rect x="120" y="103" width="48" height="6" rx="0" fill="#11152B"/><rect x="120" y="114" width="34" height="4" rx="0" fill="#D9DCE5"/><circle cx="104" cy="144" r="9" fill="#5AA3E6"/><rect x="120" y="137" width="48" height="6" rx="0" fill="#11152B"/><rect x="120" y="148" width="34" height="4" rx="0" fill="#D9DCE5"/><circle cx="104" cy="178" r="9" fill="#4A3470"/><rect x="120" y="171" width="48" height="6" rx="0" fill="#11152B"/><rect x="120" y="182" width="34" height="4" rx="0" fill="#D9DCE5"/><rect x="95" y="206" width="74" height="20" rx="10" fill="#F08A5D"/></g><g transform="rotate(6 270 135)"><rect x="214" y="10" width="112" height="236" rx="20" fill="#11152B"/><rect x="221" y="17" width="98" height="222" rx="14" fill="#F3CD94"/><circle cx="270" cy="106" r="34" fill="none" stroke="#fff" stroke-width="10"/><path d="M270 72a34 34 0 1 1-32 45" fill="none" stroke="#11152B" stroke-width="10"/><rect x="245" y="160" width="50" height="9" rx="0" fill="#11152B"/><rect x="238" y="177" width="64" height="5" rx="0" fill="#11152B"/><rect x="233" y="206" width="74" height="20" rx="10" fill="#11152B"/></g></svg><b>Applications</b><span>Apps for phone and web that make sense the first time you open them.</span></span>
+    </button>
+    <button class="panel" type="button" aria-expanded="false" style="--c:var(--h18)">
+      <span class="tab">Printables</span>
+      <span class="open"><svg viewBox="0 0 400 260" aria-hidden="true"><g transform="rotate(-5 120 130)"><rect x="44" y="14" width="150" height="216" rx="0" fill="#fff"/><rect x="44" y="14" width="150" height="132" rx="0" fill="#4A3470"/><circle cx="140" cy="86" r="36" fill="#F3CD94"/><rect x="58" y="160" width="96" height="14" rx="0" fill="#11152B"/><rect x="58" y="180" width="70" height="14" rx="0" fill="#11152B"/><rect x="58" y="208" width="54" height="5" rx="0" fill="#D9DCE5"/></g><g transform="rotate(7 280 90)"><rect x="214" y="48" width="140" height="82" rx="0" fill="#11152B"/><rect x="228" y="64" width="60" height="9" rx="0" fill="#fff"/><rect x="228" y="106" width="44" height="5" rx="0" fill="#F3CD94"/><rect x="228" y="95" width="58" height="5" rx="0" fill="#9AA0B4"/></g><g transform="rotate(-3 290 190)"><path d="M212 156l74 10v78l-74-10z" fill="#fff"/><path d="M286 166l74-10v78l-74 10z" fill="#D9DCE5"/><rect x="300" y="180" width="44" height="6" rx="0" fill="#11152B"/><rect x="300" y="193" width="36" height="4" rx="0" fill="#9AA0B4"/><path d="M224 172l50 7v26l-50-7z" fill="#5AA3E6"/></g></svg><b>Printables</b><span>Posters, brochures and cards. The same clear thinking, on paper.</span></span>
+    </button>
+    <button class="panel white" type="button" aria-expanded="false" style="--c:var(--h19)">
+      <span class="tab">Products</span>
+      <span class="open"><svg viewBox="0 0 400 260" aria-hidden="true"><g fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="7 7"><rect x="14" y="44" width="150" height="172" rx="10"/><path d="M32 66h114v62H32zM32 66l114 62M146 66L32 128M32 150h84M32 168h60M32 190h50"/></g><path d="M180 130h38m-12-11 12 11-12 11" fill="none" stroke="#fff" stroke-width="4"/><rect x="236" y="34" width="150" height="192" rx="10" fill="#fff"/><rect x="236" y="34" width="150" height="86" rx="10" fill="#F08A5D"/><rect x="236" y="104" width="150" height="16" rx="0" fill="#F08A5D"/><circle cx="311" cy="78" r="26" fill="#F3CD94"/><rect x="254" y="138" width="92" height="10" rx="0" fill="#11152B"/><rect x="254" y="156" width="112" height="5" rx="0" fill="#D9DCE5"/><rect x="254" y="167" width="84" height="5" rx="0" fill="#D9DCE5"/><rect x="254" y="188" width="64" height="22" rx="4" fill="#11152B"/></svg><b>Products</b><span>A rough idea, taken all the way to something people can use.</span></span>
+    </button>
+    <button class="panel white" type="button" aria-expanded="false" style="--c:var(--h20)">
+      <span class="tab">Development</span>
+      <span class="open"><svg viewBox="0 0 400 260" aria-hidden="true"><rect x="14" y="20" width="214" height="220" rx="8" fill="#11152B"/><circle cx="31" cy="36" r="4" fill="#F08A5D"/><circle cx="45" cy="36" r="4" fill="#F3CD94"/><circle cx="59" cy="36" r="4" fill="#5AA3E6"/><rect x="28" y="60.0" width="8" height="5" rx="2" fill="#5C6278"/><rect x="48" y="60.0" width="50" height="6" rx="3" fill="#F08A5D"/><rect x="28" y="78.5" width="8" height="5" rx="2" fill="#5C6278"/><rect x="64" y="78.5" width="70" height="6" rx="3" fill="#A9D0EE"/><rect x="28" y="97.0" width="8" height="5" rx="2" fill="#5C6278"/><rect x="80" y="97.0" width="44" height="6" rx="3" fill="#F3CD94"/><rect x="28" y="115.5" width="8" height="5" rx="2" fill="#5C6278"/><rect x="80" y="115.5" width="84" height="6" rx="3" fill="#fff"/><rect x="28" y="134.0" width="8" height="5" rx="2" fill="#5C6278"/><rect x="80" y="134.0" width="60" height="6" rx="3" fill="#A9D0EE"/><rect x="28" y="152.5" width="8" height="5" rx="2" fill="#5C6278"/><rect x="64" y="152.5" width="36" height="6" rx="3" fill="#F08A5D"/><rect x="28" y="171.0" width="8" height="5" rx="2" fill="#5C6278"/><rect x="64" y="171.0" width="78" height="6" rx="3" fill="#F3CD94"/><rect x="28" y="189.5" width="8" height="5" rx="2" fill="#5C6278"/><rect x="80" y="189.5" width="52" height="6" rx="3" fill="#fff"/><rect x="28" y="208.0" width="8" height="5" rx="2" fill="#5C6278"/><rect x="48" y="208.0" width="40" height="6" rx="3" fill="#F08A5D"/><rect x="190" y="72" width="196" height="150" rx="8" fill="#fff"/><rect x="190" y="72" width="196" height="64" rx="8" fill="#5AA3E6"/><rect x="190" y="120" width="196" height="18" rx="0" fill="#5AA3E6"/><circle cx="350" cy="106" r="17" fill="#F3CD94"/><rect x="206" y="94" width="84" height="10" rx="0" fill="#fff"/><rect x="206" y="110" width="58" height="10" rx="0" fill="#fff"/><rect x="206" y="154" width="90" height="8" rx="0" fill="#11152B"/><rect x="206" y="170" width="110" height="5" rx="0" fill="#D9DCE5"/><rect x="206" y="181" width="80" height="5" rx="0" fill="#D9DCE5"/><rect x="206" y="196" width="58" height="16" rx="3" fill="#F08A5D"/><path d="M282 188l30 12-13 5-5 13z" fill="#11152B" stroke="#fff" stroke-width="2.5"/></svg><b>Development</b><span>The working thing, not just a picture of it. Designed and built by the same person.</span></span>
+    </button>
+  </div>
+</section>
+
+<section class="fix" id="fix" hidden>
+  <div class="say">
+    <h2>This <span class="what">page</span> is confusing. Fix it.</h2>
+    <p class="note" role="status">Click anything with a dashed line around it. The sun comes up as you go.</p>
+    <p class="count"></p>
+    <div class="done" hidden>
+      <a class="btn fixmail" href="#contact">Send me your page</a>
+      <button class="again" type="button">Break it again</button>
+    </div>
+  </div>
+  <div class="stage">
+    <div class="tabs" role="tablist" aria-label="Choose something to fix">
+      <button role="tab" id="tab-site" aria-controls="ex-site" type="button">Website</button>
+      <button role="tab" id="tab-dash" aria-controls="ex-dash" type="button">Dashboard</button>
+      <button role="tab" id="tab-app" aria-controls="ex-app" type="button">App</button>
+    </div>
+    <div class="scene">
+    <div class="sun" aria-hidden="true"></div>
+    <!-- A made-up clinic. Each button is a problem: data-note is what the visitor reads after fixing it,
+         and the <template> after it is the clear version that takes its place. -->
+    <div class="page" id="ex-site" role="tabpanel" aria-labelledby="tab-site" data-what="page" data-end="Good morning. That took five clicks. A real page takes longer, but it’s the same job, and it’s the one I do.">
+      <div class="bar3"></div>
+      <div class="phead">
+        <span class="logo">Harbour Clinic</span>
+        <button class="bug" type="button" data-note="Nine choices became three. Nobody needed the other six."><span>Home</span> <span>About</span> <span>Our story</span> <span>Services</span> <span>Solutions</span> <span>Insights</span> <span>Resources</span> <span>Careers</span> <span>Portal</span></button>
+        <template><p class="pnav">Doctors <span>Prices</span> <span>Visit us</span></p></template>
+      </div>
+      <div class="pbody">
+        <button class="bug h" type="button" data-note="Now it says what you get, in words you’d use yourself.">Delivering integrated, patient-centric wellness solutions across the continuum of care</button>
+        <template><p class="ph">Feeling unwell? See a doctor today.</p></template>
+        <button class="bug t" type="button" data-note="Opening hours help more than adjectives do.">Established with a commitment to excellence, our multidisciplinary team leverages best-in-class methodologies to facilitate optimal outcomes for stakeholders at every stage of their unique health journey.</button>
+        <template><p class="pt">Open until 8 tonight. No referral needed.</p></template>
+        <button class="bug b" type="button" data-note="One button. Nobody has to wonder which one to press."><span>Learn more</span> <span>Get started</span> <span>Discover</span> <span>Enquire</span></button>
+        <template><p class="pb"><span>Book a visit</span></p></template>
+      </div>
+      <button class="bug pop" type="button" data-note="Nobody came here for a newsletter."><b>Wait! Before you go…</b> Subscribe for wellness insights, news and exclusive updates. <i aria-hidden="true">×</i></button>
+      <template></template>
+    </div>
+
+    <!-- A made-up delivery company's dashboard -->
+    <div class="page" id="ex-dash" role="tabpanel" aria-labelledby="tab-dash" data-what="dashboard" data-end="Good morning. Now the team knows what to do first. Real dashboards hold more, but they need the same decisions." hidden>
+      <div class="bar3"></div>
+      <div class="dash">
+        <div class="side">
+          <span class="logo">Harbour Parcels</span>
+          <button class="bug menu10" type="button" data-note="Ten menu items became four. The rest can live in Settings."><span>Overview</span> <span>Analytics</span> <span>Reports</span> <span>Manifests</span> <span>Nodes</span> <span>Entities</span> <span>Exceptions</span> <span>Config</span> <span>Admin</span> <span>Misc</span></button>
+          <template><p class="menu4"><b>Today</b><span>Parcels</span><span>Customers</span><span>Settings</span></p></template>
+        </div>
+        <div class="main">
+          <button class="bug dt" type="button" data-note="The title now tells you what needs doing.">Operational Performance Overview (Consolidated)</button>
+          <template><p class="dh">3 parcels are late.</p></template>
+          <button class="bug kpis" type="button" data-note="Six numbers became three, in words the team uses."><span><b>0.87</b>Thrpt. idx</span><span><b>94.2%</b>SLA adh.</span><span><b>−3.1%</b>Δ WoW</span><span><b>4.6h</b>Avg. dwell</span><span><b>1.7%</b>Exc. rate</span><span><b>78%</b>Util.</span></button>
+          <template><p class="k3"><span><b>128</b>on the road</span><span><b>41</b>delivered</span><span class="hot"><b>3</b>late</span></p></template>
+          <div class="duo">
+          <button class="bug pie" type="button" data-note="Eight slices are hard to compare. Five bars aren’t."><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 50L50.0 4.0A46 46 0 0 1 93.2 34.3z" fill="#F08A5D"/><path d="M50 50L93.2 34.3A46 46 0 0 1 84.2 80.8z" fill="#F3CD94"/><path d="M50 50L84.2 80.8A46 46 0 0 1 46.8 95.9z" fill="#5AA3E6"/><path d="M50 50L46.8 95.9A46 46 0 0 1 14.8 79.6z" fill="#A4506F"/><path d="M50 50L14.8 79.6A46 46 0 0 1 4.0 50.0z" fill="#A9D0EE"/><path d="M50 50L4.0 50.0A46 46 0 0 1 11.9 24.3z" fill="#4A3470"/><path d="M50 50L11.9 24.3A46 46 0 0 1 29.8 8.7z" fill="#E79A8B"/><path d="M50 50L29.8 8.7A46 46 0 0 1 50.0 4.0z" fill="#93C0E4"/></svg><span>Exception distribution by category (n=8)</span></button>
+          <template><div class="bars"><p>Late parcels this week</p><ul><li style="--v:7"><b>7</b><i></i>Mon</li><li style="--v:5"><b>5</b><i></i>Tue</li><li style="--v:6"><b>6</b><i></i>Wed</li><li style="--v:4"><b>4</b><i></i>Thu</li><li style="--v:3"><b>3</b><i></i>Today</li></ul></div></template>
+          <button class="bug codes" type="button" data-note="Codes became names, with the next step beside them."><span>SHP-009182 STAT_04 T+02:10</span> <span>SHP-009177 STAT_04 T+01:25</span> <span>SHP-009164 STAT_07 T+00:40</span></button>
+          <template><div class="who3"><p>Asha, 2 hours late <b>Call driver</b></p><p>Tom, 1 hour late <b>Call driver</b></p><p>Mei, 40 min late <b>Call driver</b></p></div></template>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- A made-up ferry company's app -->
+    <div class="page phone" id="ex-app" role="tabpanel" aria-labelledby="tab-app" data-what="app" data-end="Good morning. You’d catch that ferry now. A real app has more screens, and each one gets the same care." hidden>
+      <p class="atop">Harbour Ferry</p>
+      <div class="abody">
+          <button class="bug promo" type="button" data-note="It opens with the one thing you came to check."><b>Discover a new era of waterborne mobility</b> Swipe to explore our story</button>
+          <template><p class="next8">Next ferry in<b>8 min</b></p></template>
+          <button class="bug form" type="button" data-note="It remembers your usual trip, so there’s nothing to type."><span>Origin node ID*</span> <span>Destination node ID*</span> <span>Fare class*</span> <span>Promo code</span></button>
+          <template><p class="trip">Harbour to Old Town<span>Your usual trip</span></p></template>
+          <button class="bug acts" type="button" data-note="One big button, right where your thumb is."><span>Submit</span> <span>Reset</span> <span>Cancel</span> <span>Help</span></button>
+          <template><p class="buy">Buy a ticket</p></template>
+      </div>
+          <button class="bug tabs7" type="button" data-note="Seven tabs became three. Thumbs can hit these."><span>Home</span> <span>Feed</span> <span>News</span> <span>Shop</span> <span>Club</span> <span>Map</span> <span>More</span></button>
+          <template><p class="tabs3"><b>Ferries</b><span>Tickets</span><span>Me</span></p></template>
+          <button class="bug ask" type="button" data-note="Ask for permission when there’s a reason, not at the front door."><b>Before you start</b> Allow location, contacts, tracking and notifications? <span>Allow all</span></button>
+          <template></template>
+    </div>
+    </div>
+  </div>
+</section>
+
+<section class="how">
+  <div>
+    <h2>I draw the screen, write the words, then build it.</h2>
+    <p class="muted">I’m Lead Product Designer at Designsuite.</p>
+  </div>
+  <dl class="rows">
+    <div><dt>Product design</dt><dd>Screens, flows and design systems in Figma</dd></div>
+    <div><dt>UX</dt><dd>User flows and prototypes, before anything looks finished</dd></div>
+    <div><dt>Content strategy</dt><dd>Page copy, structure and search descriptions</dd></div>
+    <div><dt>Development</dt><dd>Working sites in HTML, CSS and JavaScript, with Claude, GitHub and Vercel</dd></div>
+  </dl>
+</section>
+<section class="blog" id="blog">
+  <div class="top"><h2>Blog</h2><a class="link" href="blog.html">All posts</a></div>
+  <div class="posts">
+    <a class="post" href="blog-first-question.html" style="--c:var(--h7)">
+      <h3>Answer the first question first</h3>
+      <p>Every visitor arrives with one question. Most home pages make them hunt for the answer.</p>
+      <span>1 min read</span>
+    </a>
+    <a class="post" href="blog-ten-hours-ahead.html" style="--c:var(--h18)">
+      <h3>How to work with a designer ten hours ahead</h3>
+      <p>The time difference is only a problem if you treat it like a normal office. Used well, it gives you a day back.</p>
+      <span>1 min read</span>
+    </a>
+    <a class="post" href="blog-cut-the-sentence.html" style="--c:var(--h12)">
+      <h3>Cut the sentence before you move the button</h3>
+      <p>When a page isn’t working, the layout gets the blame. Read the words first.</p>
+      <span>1 min read</span>
+    </a>
+  </div>
+</section>
+</main>
+<footer class="contact" id="contact">
+  <h2 class="big">Find an hour we’re both awake.</h2>
+  <p>Coloured blocks are 9 to 6 in each city. The scale is Kerala time. Drag the line to pick a time.</p>
+  <div class="chart"></div>
+  <div class="end">
+    <a class="btn mail" href="#contact">Email me</a>
+    <a class="link" data-link="linkedin" href="#contact">LinkedIn</a>
+    <a class="link" data-link="resume" href="#contact">Résumé</a>
+    <small>© 2026 Dilshad Kallai</small>
+  </div>
+</footer>
+<script src="main.js"></script>
+</body>
+</html>
