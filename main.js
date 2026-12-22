@@ -2,9 +2,9 @@
    1. FILL THESE IN. Leave linkedin or resume empty and its link stays hidden.
 ------------------------------------------------------------------- */
 const SITE = {
-  email: 'you@example.com',
-  linkedin: '',               // e.g. 'https://www.linkedin.com/in/...'
-  resume: ''                  // e.g. 'dilshad-kallai-resume.pdf'
+  email: 'dilshadkallaii@gmail.com',
+  linkedin: 'https://www.linkedin.com/in/dilshad-kallai/',               // e.g. 'https://www.linkedin.com/in/...'
+  resume: 'https://www.dropbox.com/scl/fi/la9vsyygiae0peryph19g/Dilshad-Kallai-Resume.pdf?rlkey=46im4wo431kgpbjezknn6cqz4&dl=1'                  // e.g. 'dilshad-kallai-resume.pdf'
 };
 const HOME = { name: 'Kerala', tz: 'Asia/Kolkata' };
 const CITIES = [
