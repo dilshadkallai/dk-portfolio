@@ -279,10 +279,27 @@ a.card:hover .art img{scale:1.025}
 .case-top{display:grid;grid-template-columns:1fr 1fr;gap:20px clamp(24px,5vw,80px);padding:clamp(20px,2.4vw,36px) var(--pad) clamp(36px,4vw,60px);align-items:end}
 .facts{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;padding:36px var(--pad) 0}
 .facts dt{font-size:15px;color:var(--muted)}
+.tag{grid-column:1/-1}
+.cover{padding:0 var(--pad)}.cover img{border-radius:4px}
+.facts .link{padding:0;overflow-wrap:anywhere}
+.shot{background:#F1F1F2;border-radius:4px;padding:clamp(12px,4vw,64px)}
+.shot img{border-radius:clamp(6px,.8vw,12px)}
+.points{list-style:none;counter-reset:n;margin:clamp(28px,3.4vw,52px) 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,2.6vw,40px) clamp(20px,2.4vw,36px)}
+.points li{counter-increment:n;border-top:1px solid var(--rule);padding-top:14px}
+.points li::before{content:"0" counter(n);color:var(--muted);font-size:15px;font-variant-numeric:tabular-nums}
+.points h3{font-size:20px;font-weight:500;margin:6px 0 4px}
+.points p{font-size:17px;color:var(--muted);padding:0!important}
+.part{display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,3vw,44px) clamp(24px,5vw,80px);padding:clamp(40px,5vw,72px) var(--pad);align-items:end}
+.part h2{max-width:11em}.part p{max-width:32em}.part .shot{grid-column:1/-1}
+.said{margin-top:clamp(28px,3vw,44px);padding-top:20px;border-top:1px solid var(--rule)}
+.said blockquote{margin:0 0 10px;font-size:20px;line-height:1.4;max-width:26em}.said figcaption{font-size:15px}
+.more .grid{grid-template-columns:repeat(3,1fr)}.more .card{aspect-ratio:auto}
+.work.more{padding-top:0}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:20px clamp(24px,5vw,80px);padding:clamp(72px,8vw,120px) var(--pad) clamp(48px,5vw,76px)}
 .two h2{max-width:11em}.two p{max-width:32em;padding-top:8px}
 .pic{align-items:center;padding-block:clamp(56px,6vw,92px)}.pic+.pic{padding-top:0}.pic p{padding-top:16px}
-.pic img{width:100%;height:auto;border-radius:clamp(10px,1.1vw,18px);box-shadow:0 0 0 1px var(--rule)}
+.pic>img{border-radius:clamp(10px,1.1vw,18px);box-shadow:0 0 0 1px var(--rule)}
+.pic .shot{padding:clamp(12px,2.6vw,40px)}
 .warm{background:var(--h7);padding:clamp(20px,7.3vw,105px) clamp(20px,8.3vw,120px)}
 .rooms{padding:0 0 clamp(64px,7vw,100px)}
 .next{display:grid;grid-template-columns:1fr 1fr;gap:8px clamp(24px,5vw,80px);margin:0 var(--pad);padding:36px 0 clamp(64px,7vw,100px);border-top:1px solid var(--rule);text-decoration:none;align-items:baseline}
@@ -314,7 +331,8 @@ a.card:hover .art img{scale:1.025}
   .here b{font-size:108px}
   .tip{display:none}
   .back{top:calc(100% + 10px);left:var(--pad);color:var(--ink)!important;padding:12px 0;transition:none}
-  .grid,.about,.case-top,.two,.next,.facts{grid-template-columns:1fr}
+  .grid,.more .grid,.about,.case-top,.two,.part,.next{grid-template-columns:1fr}
+  .facts{grid-template-columns:1fr 1fr}
   .card{aspect-ratio:auto}
   .rows>div{grid-template-columns:1fr}
   .post{grid-template-columns:1fr;padding-left:32px;padding-right:0}.post p{grid-area:auto}
@@ -342,6 +360,7 @@ a.card:hover .art img{scale:1.025}
   .pin{top:22px}
   .btn{width:100%;text-align:center}
   .end small{margin:0;width:100%}
+  .shot,.pic .shot{padding:0}
   .warm{padding:28px 0}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
