@@ -1,5 +1,5 @@
-/* Microsoft Clarity, with a yes or no first. Visitors in Europe: nothing loads until they say OK.
-   Everyone else: it runs without cookies until they answer. "No thanks" switches it off. Never shared for ads. */
+/* Microsoft Clarity, with a yes or no first. Visitors in Europe: nothing loads until they accept.
+   Everyone else: it runs without cookies until they answer. Reject switches it off. Never shared for ads. */
 (function () {
   var ID = 'zxppha5bmz', LIVE = ['dk-portfolio-amber.vercel.app'], KEY = 'clarity-choice', MONTHS = 9;
   var europe = /^(Europe|Arctic)\/|^Atlantic\/(Azores|Canary|Faroe|Madeira|Reykjavik)$|^Asia\/(Nicosia|Famagusta)$|^Africa\/Ceuta$/;
@@ -27,7 +27,7 @@
   }
   function status(say) {
     var el = document.querySelector('[data-choice]');
-    if (el) el.textContent = say === 'yes' ? 'You said OK.' : say === 'no' ? 'You said no thanks, so Clarity is off.' : 'You haven\u2019t answered yet.';
+    if (el) el.textContent = say === 'yes' ? 'You accepted. Thank you.' : say === 'no' ? 'You rejected it, so Clarity is off.' : 'You haven\u2019t answered yet.';
   }
   document.querySelectorAll('[data-say]').forEach(function (b) { b.onclick = function () { answer(b.dataset.say); }; });
   var say = read(); status(say);
@@ -36,7 +36,7 @@
     if (!zone || !europe.test(zone)) { if (zone) load(false); }
     if (document.querySelector('[data-choice]')) return; // the privacy page has its own buttons
     bar = document.createElement('section'); bar.className = 'recbar'; bar.setAttribute('aria-label', 'Privacy choice');
-    bar.innerHTML = '<p>Can I see how you use this site? It shows me where people get stuck. <a href="privacy.html">What\u2019s recorded</a></p><div><button type="button">No thanks</button><button type="button">OK</button></div>';
+    bar.innerHTML = '<h2>I can\u2019t fix what I can\u2019t see.</h2><p>I\u2019m a designer, so that bugs me. Let me record your clicks and scrolls, and I\u2019ll use them to make this site better. <a href="privacy.html">What\u2019s recorded</a></p><div><button type="button">Reject</button><button type="button">Accept</button></div>';
     var b = bar.querySelectorAll('button'); b[0].onclick = function () { answer('no'); }; b[1].onclick = function () { answer('yes'); };
     document.body.append(bar);
   }
