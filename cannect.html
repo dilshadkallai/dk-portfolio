@@ -37,7 +37,7 @@
   <div><dt>Client</dt><dd>Cannect, Canada</dd></div>
   <div><dt>Industry</dt><dd>Mortgages</dd></div>
   <div><dt>Work</dt><dd>Website design</dd></div>
-  <div><dt>Shown here</dt><dd>The new design</dd></div>
+  <div><dt>Shown here</dt><dd>The new home page, and calculators from the live site</dd></div>
   <div><dt>Current site</dt><dd><a class="link" href="https://cannect.ca/">cannect.ca</a></dd></div>
 </dl>
 <section class="two why">
@@ -69,10 +69,57 @@
   <p>A strip of rates runs along the bottom, from six months to five years. Nobody has to fill in a form to see a number.</p>
   <div class="shot"><img src="images/case-cannect-rates.webp" width="1800" height="117" loading="lazy" alt="A strip of mortgage rates by term"></div>
 </section>
-<section class="two close">
-  <h2>One screen, three ways in.</h2>
+<section class="part">
+  <h2>Do the sums on the page</h2>
+  <p>“Could I pay for that?” comes next, so the site has calculators. Type a price and a down payment, pick a city, and today’s best rate is already filled in.</p>
+  <div class="shot"><img src="images/case-cannect-calc.webp" width="1220" height="792" loading="lazy" alt="Purchase calculator: price, down payment, city, rate and years"></div>
+</section>
+<section class="two pic">
   <div>
-    <p class="lead">Ask a question, tap a shortcut or read the rates. Each one leads to the same place: a first step that fits the visitor.</p>
+    <h2>Compare, don’t guess</h2>
+    <p>Each calculator can hold more than one plan. The results sit side by side, with a plain note on what each plan does better.</p>
+  </div>
+  <div class="shot"><img src="images/case-cannect-plans.webp" width="780" height="556" loading="lazy" alt="Two plans side by side: one has the lower payment, the other pays less interest"></div>
+</section>
+<section class="part">
+  <h2>Two ways to buy the same home</h2>
+  <p>This is that calculator, rebuilt so you can play with it here. Set a price, then change each plan and see what it really costs.</p>
+  <div class="af cp" id="compare">
+    <div class="cp-top">
+      <label>Price of the home<output></output><input type="range" class="cp-price" min="300000" max="1500000" step="10000" value="680000"></label>
+      <div class="cp-ticks"><label class="cp-tick"><input type="checkbox" class="cp-first">First home</label><label class="cp-tick"><input type="checkbox" class="cp-city" checked>In Toronto</label></div>
+    </div>
+    <p class="cp-say" aria-live="polite"></p>
+    <div class="cp-plans"><div class="cp-plan" data-plan="A">
+        <h3>Plan A</h3>
+        <label>Paid up front<output></output><input type="range" class="cp-down" min="20" max="60" step="5" value="25"></label>
+        <label>Years to pay it off<output></output><input type="range" class="cp-years" min="15" max="30" step="5" value="25"></label>
+        <p class="cp-pay"></p><p>a month</p>
+        <dl><div><dt>Cash needed on the day</dt><dd class="cp-cash"></dd></div><div><dt>Interest over the years</dt><dd class="cp-int"></dd></div></dl>
+        <p class="cp-good"></p>
+      </div><div class="cp-plan" data-plan="B">
+        <h3>Plan B</h3>
+        <label>Paid up front<output></output><input type="range" class="cp-down" min="20" max="60" step="5" value="25"></label>
+        <label>Years to pay it off<output></output><input type="range" class="cp-years" min="15" max="30" step="5" value="20"></label>
+        <p class="cp-pay"></p><p>a month</p>
+        <dl><div><dt>Cash needed on the day</dt><dd class="cp-cash"></dd></div><div><dt>Interest over the years</dt><dd class="cp-int"></dd></div></dl>
+        <p class="cp-good"></p>
+      </div></div>
+    <p class="cp-note">Uses 4.29%, the best five-year rate on the site when I built this, as if it never changed. Cash includes Ontario’s land transfer tax and $2,700 of closing costs. A guide, not mortgage advice.</p>
+  </div>
+</section>
+<section class="part">
+  <h2>Same tool, different questions</h2>
+  <p>Renewing and working out the tax on a purchase use the same layout. Learn one and you know the rest.</p>
+  <div class="set">
+    <img src="images/case-cannect-renew.webp" width="1220" height="792" loading="lazy" alt="Renewal and refinance calculator, with the balance, home value and monthly costs">
+    <img src="images/case-cannect-tax.webp" width="1220" height="792" loading="lazy" alt="Land transfer tax calculator: a first-time buyer pays $8,475 less">
+  </div>
+</section>
+<section class="two close">
+  <h2>Start with a question, leave with a number.</h2>
+  <div>
+    <p class="lead">Ask it, tap it or work it out. Whichever way someone starts, they get an answer before they’re asked for their details.</p>
     <figure class="said"><blockquote>“an absolute game-changer for OSCAR and Cannect”</blockquote><figcaption class="muted">Sandu Rajapakse, CTO of Cannect, on working with Designsuite</figcaption></figure>
   </div>
 </section>
@@ -120,5 +167,6 @@
 </footer>
 <script src="lenis.min.js"></script>
 <script src="main.js"></script>
+<script src="compare.js"></script>
 </body>
 </html>
