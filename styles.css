@@ -511,3 +511,7 @@ a.card:hover .art img{scale:1.025}
 .cp .cp-note{margin-top:20px;max-width:70ch}
 @media (max-width:1100px){.cp .cp-say{min-height:2.4em}}
 @media (max-width:760px){.cp-top,.cp-plans{grid-template-columns:1fr}.cp .cp-say{min-height:3.6em}}
+
+/* projects made at Designsuite */
+p:has(>.at){display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}
+.at{padding:3px 11px;border:1px solid currentColor;border-radius:99px;font-size:14px;line-height:1.35;color:var(--ink);white-space:nowrap}
