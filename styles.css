@@ -441,3 +441,23 @@ a.card:hover .art img{scale:1.025}
 .af .af-note{margin:8px 0 0;font-size:16px;line-height:1.45;max-width:none}
 @media (max-width:760px){.af-in,.af-out{grid-template-columns:1fr}.af-card .af-price{margin-top:12px}}
 @media (prefers-reduced-motion:reduce){.af-bar i{transition:none}}
+
+/* Flowmate+: colour in the pattern */
+.fmp{grid-column:1/-1;font-size:16px;line-height:1.4}
+.fmp-grid{display:grid;grid-template-columns:repeat(8,1fr);gap:clamp(6px,1.1vw,18px);padding:clamp(14px,3vw,48px);border-radius:4px;background:#fff;box-shadow:inset 0 0 0 1px var(--rule);transition:background .4s}
+.fmp-grid button{padding:0;border:0;border-radius:18%;background:none;cursor:pointer;transition:color .3s;-webkit-tap-highlight-color:transparent}
+.fmp-grid svg{display:block;width:100%;height:auto;fill:currentColor;transition:scale .3s var(--ease)}
+.fmp-grid button:hover svg{scale:1.06}
+.fmp-grid .fmp-hit svg{animation:fmp-pop .45s var(--ease)}
+@keyframes fmp-pop{40%{scale:.8}}
+.fmp button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.fmp-bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:16px}
+.fmp-bar>span{margin-right:4px}
+.fmp-bar button{min-height:44px;font:inherit;color:var(--ink);cursor:pointer}
+.fmp-bar [data-g]{width:44px;padding:0;border:1px solid var(--rule);border-radius:50%;background:var(--g)}
+.fmp-bar [aria-pressed=true]{box-shadow:0 0 0 3px #fff,0 0 0 5px var(--ink)}
+.fmp-mix,.fmp-back{padding:8px 20px;border:1px solid var(--ink);border-radius:99px;background:none}
+.fmp-mix{margin-left:auto;background:var(--ink);color:#fff!important}
+.fmp-say{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media (max-width:760px){.fmp-grid{grid-template-columns:repeat(5,1fr);gap:10px}.fmp-mix{margin-left:0}.fmp-bar>span{width:100%}}
+@media (prefers-reduced-motion:reduce){.fmp-grid svg{animation:none!important;transition:none}}
