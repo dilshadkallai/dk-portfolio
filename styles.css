@@ -461,3 +461,32 @@ a.card:hover .art img{scale:1.025}
 .fmp-say{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 @media (max-width:760px){.fmp-grid{grid-template-columns:repeat(5,1fr);gap:10px}.fmp-mix{margin-left:0}.fmp-bar>span{width:100%}}
 @media (prefers-reduced-motion:reduce){.fmp-grid svg{animation:none!important;transition:none}}
+
+/* CenseIQ: pick the winner */
+.pk{--n:#1A237E;grid-column:1/-1;display:grid;grid-template-columns:repeat(2,1fr);gap:16px;border-radius:4px;padding:clamp(14px,4.5vw,72px);background:linear-gradient(120deg,#FDFBE3,#E4E7F3 45%,#CFE0FB);font-size:16px;line-height:1.45}
+.pk p,.pk h3{margin:0;font:inherit;max-width:none}
+.pk-in,.pk-out{padding:clamp(18px,2.4vw,32px);border-radius:16px;background:#fff}
+.pk-in{display:grid;gap:26px;align-content:space-between}
+.pk fieldset{min-width:0;margin:0;padding:0;border:0}
+.pk legend{padding:0;margin-bottom:10px}
+.pk legend b{display:block;font-weight:500;font-size:20px}
+.pk-seg{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding:4px;border-radius:12px;background:#EDEFF7}
+.pk-seg label{position:relative;cursor:pointer}
+.pk-seg input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.pk-seg span{display:grid;place-items:center;min-height:44px;border-radius:9px;transition:background .2s,color .2s}
+.pk-seg input:hover+span{background:#fff}
+.pk-seg input:checked+span{background:var(--n);color:#fff}
+.pk-seg input:focus-visible+span{outline:2px solid var(--n);outline-offset:2px}
+.pk .pk-win{min-height:2.5em;font-size:clamp(24px,2.3vw,34px);line-height:1.2;letter-spacing:-.02em}
+.pk-list{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:10px}
+.pk-list li{display:grid;grid-template-columns:1fr auto;gap:2px 12px;align-items:baseline;padding:16px;border-radius:12px;background:#F4F5FA;transition:background .3s}
+.pk-list .pk-top{background:#DDF3E4}
+.pk-list h3{font-size:18px}
+.pk .pk-num{font-size:24px;font-variant-numeric:tabular-nums}
+.pk-bar{grid-column:1/-1;height:8px;margin:6px 0;border-radius:4px;background:#D9DDEA;overflow:hidden}
+.pk-bar i{display:block;height:100%;border-radius:4px;background:#8A93C4;transition:width .45s var(--ease)}
+.pk-top .pk-bar i{background:#15803D}
+.pk .pk-own{grid-column:1/-1}
+.pk .pk-note{grid-column:1/-1;margin-top:8px;max-width:70ch}
+@media (max-width:760px){.pk{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){.pk-bar i,.pk-seg span{transition:none}}
