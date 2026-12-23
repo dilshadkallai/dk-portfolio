@@ -97,7 +97,7 @@ a.card:hover .art img{scale:1.025}
 /* what I design */
 .make>h2{padding:0 var(--pad) clamp(28px,3vw,44px)}
 .panels{overflow:hidden;container-type:inline-size;display:flex;height:clamp(460px,42vw,620px)}
-.panel{position:relative;flex:none;overflow:hidden;width:calc((100cqw - 50cqw)/6);padding:0;border:0;border-radius:0;font:inherit;color:var(--ink);text-align:left;background:var(--c);cursor:pointer;transition:width .5s var(--ease)}
+.panel{position:relative;flex:none;overflow:hidden;width:calc((100cqw - 50cqw)/8);padding:0;border:0;border-radius:0;font:inherit;color:var(--ink);text-align:left;background:var(--c);cursor:pointer;transition:width .5s var(--ease)}
 .panel.white{color:#fff}
 .panel.on{width:50cqw;cursor:default}
 .panel:focus-visible{outline-offset:-6px;outline-color:var(--ink)}.panel.white:focus-visible{outline-color:#fff}
