@@ -527,3 +527,5 @@ a{color:inherit;text-underline-offset:.22em;text-decoration-thickness:1px}
 .card .at{float:right;margin:0 0 8px 16px}
 .case-top .tag:has(.at){display:flex;align-items:center;gap:14px}
 @media (prefers-reduced-motion:reduce){.at img,.at::after{transition:none}}
+.studio{color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.22em;transition:color .2s,text-underline-offset .25s var(--ease)}
+.studio:hover,.studio:focus-visible{color:#C81E2B;text-underline-offset:.32em}
