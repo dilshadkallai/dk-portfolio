@@ -529,3 +529,21 @@ a{color:inherit;text-underline-offset:.22em;text-decoration-thickness:1px}
 @media (prefers-reduced-motion:reduce){.at img,.at::after{transition:none}}
 .studio{color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.22em;transition:color .2s,text-underline-offset .25s var(--ease)}
 .studio:hover,.studio:focus-visible{color:#C81E2B;text-underline-offset:.32em}
+
+/* may I record? */
+.recbar{position:fixed;left:16px;bottom:16px;z-index:60;width:min(400px,calc(100vw - 32px));padding:18px 20px;border-radius:12px;background:#fff;color:var(--ink);box-shadow:0 0 0 1px rgba(17,21,43,.12),0 12px 40px rgba(17,21,43,.22);font-size:16px;line-height:1.45}
+.recbar p{margin:0 0 14px;max-width:none;font-size:inherit}
+.recbar a{color:inherit}
+.recbar div,.recsay{display:flex;flex-wrap:wrap;gap:10px}
+.recbar div button{flex:1}
+.recbar button,.recsay button{min-height:44px;padding:8px 20px;border:1px solid var(--ink);border-radius:99px;background:#fff;color:var(--ink);font:inherit;cursor:pointer}
+.recbar button:hover,.recsay button:hover{background:var(--ink);color:#fff}
+.recbar button:focus-visible,.recsay button:focus-visible{outline:3px solid #5AA3E6;outline-offset:2px}
+.privacy{max-width:760px;padding:clamp(20px,2.4vw,36px) var(--pad) clamp(60px,7vw,110px);box-sizing:content-box}
+.privacy h1{margin-bottom:28px}
+.privacy h2{margin:44px 0 12px;font-size:28px;line-height:1.2}
+.privacy p,.privacy li{font-size:19px;line-height:1.55;max-width:62ch}
+.privacy p{margin:0 0 14px}.privacy ul{margin:22px 0;padding-left:1.2em}.privacy li{margin-bottom:8px}.privacy a{color:inherit}
+.privacy .recsay{margin:18px 0}
+@media print{.recbar{display:none}}
+@media (max-width:760px){.privacy{max-width:none;box-sizing:border-box}}
