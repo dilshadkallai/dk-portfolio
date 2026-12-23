@@ -197,18 +197,6 @@ menu.addEventListener('click', () => menu.setAttribute('aria-expanded', String(n
 nav.addEventListener('click', e => { if (e.target.closest('nav a')) shut(); });
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && nav.classList.contains('open')) { shut(); menu.focus(); } });
 
-const town = $('.town');
-if (town) {
-  [40,66,52,90,120,84,150,110,176,130,96,160,200,140,104,172,124,90,146,70,108,60,84,44].forEach((v, n) => {
-    const b = el('i'); b.style.cssText = `--v:${v / 2};--n:${n};background-color:var(--h${[21, 22, 19][n % 3]})`; town.append(b);
-  });
-  if (!calm && 'IntersectionObserver' in window) {
-    town.classList.add('low');
-    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { town.classList.remove('low'); io.disconnect(); } }, { threshold: .3 });
-    io.observe(town);
-  }
-}
-
 /* 7. Fix this: three examples, each with its own progress ----------- */
 const fix = $('.fix');
 if (fix) {
