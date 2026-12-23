@@ -410,7 +410,7 @@ a.card:hover .art img{scale:1.025}
   .fd-in{grid-template-columns:repeat(3,1fr);padding:10px;gap:6px}
   .fd-in button{grid-template-columns:1fr;justify-items:start;padding:10px}
   .fd-chat{border-inline:0;border-block:1px solid #E6EAE8;padding:16px;height:410px}
-  .fd-out{min-height:300px}
+  .fd-out{min-height:326px}
 }
 @media (max-width:400px){.fd-in button{padding:10px 7px;font-size:15px}.fd-in i{font-size:13px;padding:2px 7px}.fd-chat{height:490px}}
 @media (prefers-reduced-motion:reduce){.fd *{animation:none!important}}
