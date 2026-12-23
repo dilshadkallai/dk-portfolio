@@ -36,7 +36,8 @@
 <dl class="facts">
   <div><dt>Project</dt><dd>Oscar Link</dd></div>
   <div><dt>Industry</dt><dd>Mortgages</dd></div>
-  <div><dt>Work</dt><dd>Dashboard design</dd></div>
+  <div><dt>Work</dt><dd>Web dashboard and mobile app</dd></div>
+  <div><dt>For</dt><dd>People who refer mortgage clients</dd></div>
 </dl>
 <section class="two why">
   <h2>A list of deals doesn’t tell you what to do.</h2>
@@ -64,12 +65,52 @@
   </div>
   <div class="shot"><img src="images/oscar-link-earnings.webp" width="482" height="459" loading="lazy" alt="Earnings overview: $24,040, above a line that rises from January to October"></div>
 </section>
-<section class="two pic">
-  <div>
-    <h2>New tools, briefly</h2>
-    <p>Two cards introduce what’s new, with one line and one link each. They sit above the work without getting in its way.</p>
+<section class="part">
+  <h2>Every deal, at a glance</h2>
+  <p>Each home gets a card with its photo, the loan, the clients and one coloured label that says where things stand. The totals keep up on the right.</p>
+  <div class="shot"><img src="images/case-oscar-deals.webp" width="1280" height="818" loading="lazy" alt="Deals page: cards for two homes, with earnings and a chart of all deals beside them"></div>
+</section>
+<section class="part">
+  <h2>One deal, without the digging</h2>
+  <p>A short AI summary comes first and says how risky the deal looks. Below it are the numbers, then what’s still missing and who’s waiting on whom.</p>
+  <div class="shot"><img src="images/case-oscar-deal.webp" width="1280" height="818" loading="lazy" alt="A single deal: a house, its status, an AI overview and a summary of the loan"></div>
+</section>
+<section class="part">
+  <h2>Go on, how much home?</h2>
+  <p>Oscar Link has a calculator for what a client can afford. This is that page, rebuilt so it works. Drag the three sliders and watch all the answers move together.</p>
+  <div class="af" id="afford">
+    <div class="af-in"><label>Pay in a year<output></output><input type="range" min="40000" max="300000" step="5000" value="120000"></label><label>Debts each month<output></output><input type="range" min="0" max="3000" step="50" value="450"></label><label>Money put down<output></output><input type="range" min="20000" max="300000" step="5000" value="80000"></label></div>
+    <div class="af-out"><div class="af-card" data-share="0.29"><h3>Careful</h3><p>29% of pay, debts included</p><p class="af-price"></p><p class="af-home"></p><div class="af-bar" aria-hidden="true"><i class="af-h"></i><i class="af-d"></i></div></div><div class="af-card" data-share="0.36"><h3>In the middle</h3><p>36% of pay, debts included</p><p class="af-price"></p><p class="af-home"></p><div class="af-bar" aria-hidden="true"><i class="af-h"></i><i class="af-d"></i></div></div><div class="af-card" data-share="0.42"><h3>A stretch</h3><p>42% of pay, debts included</p><p class="af-price"></p><p class="af-home"></p><div class="af-bar" aria-hidden="true"><i class="af-h"></i><i class="af-d"></i></div></div></div>
+    <p class="af-key"><span style="--k:#6E95DB">The home</span><span style="--k:#EBB176">Other debts</span><span style="--k:#B9C6DE">Left over, before tax</span></p>
+    <p class="af-note">A rough guide with made-up numbers: 5% interest over 25 years, with property tax and bills added. Not mortgage advice.</p>
   </div>
-  <div class="shot"><img src="images/case-oscar-tools.webp" width="833" height="349" loading="lazy" alt="What’s new: cards for Marketing Toolkit and Share Links and Embed"></div>
+</section>
+<section class="part">
+  <h2>Marketing for people who sell mortgages</h2>
+  <p>Nobody has to start from a blank page. Pick a ready-made email, change a few words and see it the way the client will. Text messages work the same way.</p>
+  <div class="set">
+    <img src="images/case-oscar-templates.webp" width="1040" height="780" loading="lazy" alt="Choosing an email: a grid of ready-made templates">
+    <img src="images/case-oscar-writer.webp" width="1040" height="780" loading="lazy" alt="Editing an email, with a live preview beside it">
+    <img src="images/case-oscar-emails.webp" width="1040" height="780" loading="lazy" alt="Email campaigns: how many were sent, opened and clicked">
+    <img src="images/case-oscar-texts.webp" width="1040" height="780" loading="lazy" alt="A text campaign: a welcome message, then a reminder two days later">
+  </div>
+</section>
+<section class="part">
+  <h2>What came in, and what goes out</h2>
+  <p>Earnings are a plain table: which home, how much, paid or not. Property reports are the opposite, a proper document to send to a client.</p>
+  <div class="set">
+    <img src="images/case-oscar-payouts.webp" width="1040" height="780" loading="lazy" alt="Earnings: a table of homes with the commission and status of each">
+    <img src="images/case-oscar-report.webp" width="1040" height="780" loading="lazy" alt="A property report, ready to send or download">
+  </div>
+</section>
+<section class="part">
+  <h2>The same day, on a phone</h2>
+  <p>Deals, earnings, marketing and contacts sit along the bottom. New users get a short tour, and a new deal can be started on the way to the car.</p>
+  <div class="set phones">
+    <img src="images/case-oscar-phone-a.webp" width="728" height="1494" loading="lazy" alt="Deals on a phone: a chart of 24 deals and how many are at each stage">
+    <img src="images/case-oscar-phone-b.webp" width="728" height="1494" loading="lazy" alt="Step two of a short tour, explaining earnings on the way">
+    <img src="images/case-oscar-phone-c.webp" width="728" height="1494" loading="lazy" alt="Creating a new deal on a phone">
+  </div>
 </section>
 <section class="two close">
   <h2>The day starts in the middle of the screen.</h2>
@@ -121,5 +162,6 @@
 </footer>
 <script src="lenis.min.js"></script>
 <script src="main.js"></script>
+<script src="afford.js"></script>
 </body>
 </html>
