@@ -483,6 +483,39 @@ a{color:inherit;text-underline-offset:.22em;text-decoration-thickness:1px}
 @media (max-width:760px){.lf-list{grid-template-columns:1fr;gap:10px}.lf-list li{flex-direction:row}.lf-list img{width:34%;flex:none;aspect-ratio:auto;min-height:112px}.lf-list div{align-self:center;padding:14px 16px}}
 @media (prefers-reduced-motion:reduce){.lf-list li,.lf-goals button{transition:none}}
 
+/* Linqhaul: run the yard */
+.yd{--n:#050A30;grid-column:1/-1;border-radius:4px;padding:clamp(16px,4vw,64px);background:#E3F4F3;font-size:16px;line-height:1.45}
+.yd p,.yd h3{margin:0;font:inherit;max-width:none}
+.yd-top{display:flex;flex-wrap:wrap;gap:8px 36px;margin-bottom:18px}
+.yd-top b{font-weight:500;font-size:22px;margin-left:6px;font-variant-numeric:tabular-nums}
+.yd-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.yd-list li{display:grid;grid-template-columns:1fr auto;align-items:center;gap:2px 8px;padding:20px;border-radius:14px;background:#fff;box-shadow:0 0 0 2px transparent;transition:box-shadow .25s}
+.yd-list .yd-no,.yd-list h3{grid-column:1}
+.yd .yd-list h3{font-size:22px;line-height:1.2;letter-spacing:-.01em}
+.yd-list .yd-state{grid-column:2;grid-row:1/3;align-self:start;padding:3px 10px;border-radius:6px;background:#E3F5DF;color:#1D5E1A}
+.yd-warn .yd-state{background:#FDF0CF;color:#7A4B00}
+.yd-full .yd-state{background:#FCE4E2;color:#A3201B}
+.yd-list .yd-num{grid-column:1/-1;margin-top:18px;font-variant-numeric:tabular-nums}
+.yd-dots{grid-column:1/-1;display:grid;grid-template-columns:repeat(6,1fr);gap:5px;margin:6px 0 18px}
+.yd-dots i{height:22px;border-radius:5px;background:#E9EBF0;transition:background .3s}
+.yd-dots .yd-on{background:var(--n)}
+.yd-warn .yd-on{background:#C07A12}
+.yd-full .yd-on{background:#C2352E}
+.yd button{min-height:44px;padding:8px 18px;border:1px solid var(--n);border-radius:10px;background:none;font:inherit;line-height:1.2;color:var(--n);cursor:pointer;transition:background .2s,color .2s}
+.yd-list button{grid-column:1/-1;border:0;background:var(--n);color:#fff}
+.yd-list button:hover{background:#1B2560}
+.yd-end button:hover{background:#fff}
+.yd button[aria-disabled=true]{opacity:.45;cursor:default}
+.yd button:focus-visible{outline:2px solid var(--n);outline-offset:3px}
+.yd-list .yd-hint{box-shadow:0 0 0 3px #18A79B}
+.yd-end{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px;margin-top:20px}
+.yd .yd-say{flex:1 1 320px;min-height:2.6em;display:flex;align-items:center;font-size:clamp(19px,1.6vw,22px);line-height:1.3}
+.yd-end>div{display:flex;flex-wrap:wrap;gap:10px}
+.yd .yd-note{margin-top:16px;max-width:70ch}
+@media (max-width:1000px){.yd-list{grid-template-columns:1fr 1fr}}
+@media (max-width:760px){.yd-list{gap:10px}.yd-list li{padding:14px}.yd-list .yd-state{grid-column:1/-1;grid-row:auto;justify-self:start;margin-top:8px}.yd-list .yd-num{margin-top:8px}.yd-dots{margin-bottom:12px;gap:4px}.yd-list button{padding:8px 6px}}
+@media (prefers-reduced-motion:reduce){.yd *{transition:none}}
+
 /* CenseIQ: pick the winner */
 .pk{--n:#1A237E;grid-column:1/-1;display:grid;grid-template-columns:repeat(2,1fr);gap:16px;border-radius:4px;padding:clamp(14px,4.5vw,72px);background:linear-gradient(120deg,#FDFBE3,#E4E7F3 45%,#CFE0FB);font-size:16px;line-height:1.45}
 .pk p,.pk h3{margin:0;font:inherit;max-width:none}
