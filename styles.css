@@ -678,7 +678,7 @@ a{color:inherit;text-underline-offset:.22em;text-decoration-thickness:1px}
 
 /* blog page: 3 x 5 cards. 14 posts, so the newest takes two places */
 .bgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-.bcard{display:flex;flex-direction:column;gap:clamp(18px,1.7vw,26px);padding:clamp(18px,1.5vw,24px);border-radius:4px;background:var(--c);color:var(--ink);text-decoration:none}
+.bcard{display:flex;flex-direction:column;gap:clamp(18px,1.7vw,26px);padding:clamp(18px,1.5vw,24px);border-radius:4px;background:#F1F1F2;color:#111;text-decoration:none}
 .bcard svg{display:block;width:100%;height:auto;transition:translate .35s var(--ease)}
 .bcard:hover svg{translate:0 -4px}
 .bcard span{font-size:15px}.bcard .nb{font-size:inherit;white-space:nowrap}
