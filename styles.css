@@ -55,11 +55,8 @@ a{color:inherit;text-underline-offset:.22em;text-decoration-thickness:1px}
 .intro{display:flex;justify-content:space-between;align-items:center;gap:20px clamp(32px,6vw,96px);padding:clamp(18px,1.9vw,30px) var(--pad) clamp(28px,2.8vw,44px)}
 .who{max-width:33em;font-size:clamp(18px,1.55vw,24px);line-height:1.4;text-wrap:pretty}
 .acts1{flex:none;display:flex;flex-wrap:wrap;align-items:center;gap:8px 28px}
-.daykey{display:grid;grid-template-columns:auto minmax(0,46em);justify-content:space-between;align-items:baseline;gap:8px clamp(32px,5vw,80px);margin:0 var(--pad);padding:14px 0 16px;border-top:1px solid var(--rule)}
-.daykey h2{font-size:clamp(20px,1.7vw,26px);line-height:1.2}
-.daykey p{font-size:clamp(16px,1.15vw,18px);line-height:1.4;text-wrap:pretty}
-@media(min-width:761px){.hero .intro{padding-bottom:clamp(18px,1.9vw,32px)}.hero .day{min-height:clamp(236px,31vh,440px)}}
-@media(max-width:1000px){.daykey{display:block}.daykey p{margin-top:6px}}
+.daykey{padding:0 var(--pad) 14px;font-size:15px;line-height:1.4;color:var(--muted);text-wrap:pretty}
+@media(min-width:761px){.hero .intro{padding-bottom:clamp(18px,1.9vw,32px)}.hero .day{min-height:clamp(260px,36vh,500px)}}
 .day{--wide:clamp(224px,21.5vw,400px);--act:0;position:relative;flex:1;min-height:clamp(340px,44vh,560px);display:flex}
 .strip{flex:1;display:flex;overflow:hidden;cursor:ew-resize;touch-action:pan-y;user-select:none;-webkit-user-select:none}
 .day-ready .strip{background:linear-gradient(90deg,var(--h0),var(--h5) 20%,var(--h7) 30%,var(--h12) 52%,var(--h18) 76%,var(--h20) 85%,var(--h23))}
