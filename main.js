@@ -322,3 +322,16 @@ if (!calm && 'IntersectionObserver' in window) {
   }, { threshold: .15 });
   parts.forEach(p => { if (p.getBoundingClientRect().top > innerHeight) { p.classList.add('wait'); seen.observe(p); } });
 }
+
+/* The tab icon is a D with a half sun. Its colours follow the visitor's own time of day. */
+{
+  const icon = document.querySelector('link[rel="icon"][type="image/svg+xml"]');
+  const paint = () => {
+    const h = new Date().getHours();
+    const [sky, sun] = h < 5 || h > 19 ? ['#141A3D', '#B9C6F2'] : h < 9 ? ['#3D3E80', '#F7B27A'] : h < 17 ? ['#2B7CC9', '#FFC83D'] : ['#8E3B5E', '#FF9F5A'];
+    const src = 'data:image/svg+xml,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="${sky}"/><path fill="#fff" d="M8 6h6v20H8z"/><path fill="${sun}" d="M14 6a10 10 0 0 1 0 20z"/></svg>`);
+    if (icon && icon.href !== src) icon.href = src;
+  };
+  paint();
+  setInterval(paint, 6e5);
+}
