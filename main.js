@@ -279,13 +279,29 @@ if (window.Lenis && !calm) {
   $('.skip').addEventListener('click', e => e.stopPropagation());   // keyboard users get there at once
 }
 
-/* 10. Reveal, in the Work section only: the title and cards fade in while sliding from left to right.
-       Cards that arrive together go one after another, leftmost first.
+/* 10. Reveal, in the Work section only, always from left to right. Each card opens on a block of colour, the colour
+       slides off to uncover the picture, then the words rise one line at a time and the sticker is stuck on last.
        Anything already on screen when the page opens stays put. Off for people who ask for less motion. */
-const REVEAL = { from: -60, ms: 1000, gap: 110 };   // px to the left, how long, wait between neighbours
+const REVEAL = { ms: 700, gap: 140, colours: ['#5AA3E6', '#F08A5D', '#1C2656'] };   // speed, wait between neighbours, one colour per column
 if (!calm && 'IntersectionObserver' in window) {
-  const parts = document.querySelectorAll('.work h2, .card');
-  const from = Math.max(REVEAL.from, innerWidth * -.12);
+  const out = 'cubic-bezier(.2,.8,.2,1)', both = 'cubic-bezier(.7,0,.2,1)';
+  const go = (el, frames, duration, delay, easing = out, fill = 'backwards') => el.animate(frames, { duration, delay, easing, fill });
+  const title = (el, d) => {
+    go(el, [{ clipPath: 'inset(0 0 100% 0)' }, { clipPath: 'inset(0 0 -20% 0)' }], REVEAL.ms, d);
+    go(el, [{ transform: 'translateY(60%)' }, { transform: 'none' }], REVEAL.ms, d);
+  };
+  const card = (el, d, colour) => {
+    const { ms } = REVEAL, art = el.querySelector('.art'), sheet = document.createElement('i');
+    sheet.className = 'sheet'; sheet.style.background = colour; art.append(sheet);
+    go(el, [{ clipPath: 'inset(0 100% 0 0 round 4px)' }, { clipPath: 'inset(0 0 0 0 round 4px)' }], ms, d, both);
+    go(sheet, [{ transform: 'none' }, { transform: 'translateX(101%)' }], ms, d + ms * .6, both, 'both').finished.then(() => sheet.remove(), () => sheet.remove());
+    go(art.querySelector('img'), [{ transform: 'translateX(-7%) scale(1.22)' }, { transform: 'none' }], ms * 1.9, d + ms * .6);
+    el.querySelectorAll('.txt > :not(.at)').forEach((line, i) =>
+      go(line, [{ opacity: 0, transform: 'translateY(26px)' }, { opacity: 1, transform: 'none' }], ms, d + ms * .75 + i * 80));
+    const at = el.querySelector('.at');
+    if (at) go(at, [{ opacity: 0, transform: 'scale(1.9) rotate(24deg)' }, { opacity: 1, transform: 'none' }], 420, d + ms * 1.7, 'cubic-bezier(.3,1.5,.5,1)');
+  };
+  const parts = document.querySelectorAll('.work > h2, .card');
   const seen = new IntersectionObserver(entries => {
     const left = e => e.boundingClientRect.left, top = e => e.boundingClientRect.top;
     entries.filter(e => {
@@ -293,10 +309,10 @@ if (!calm && 'IntersectionObserver' in window) {
       if (e.boundingClientRect.bottom < 0) { e.target.classList.remove('wait'); seen.unobserve(e.target); }   // jumped past it
       return false;
     }).sort((a, b) => top(a) - top(b) || left(a) - left(b)).forEach((e, i) => {
-      seen.unobserve(e.target);
-      e.target.classList.remove('wait');
-      e.target.animate([{ opacity: 0, translate: from + 'px 0' }, { opacity: 1, translate: '0 0' }],
-        { duration: REVEAL.ms, delay: i * REVEAL.gap, easing: 'cubic-bezier(.22,.8,.3,1)', fill: 'backwards' });
+      const el = e.target, d = i * REVEAL.gap;
+      seen.unobserve(el);
+      el.classList.remove('wait');
+      if (el.matches('.card')) card(el, d, REVEAL.colours[[...el.parentNode.children].indexOf(el) % 3]); else title(el, d);
     });
   }, { threshold: .15 });
   parts.forEach(p => { if (p.getBoundingClientRect().top > innerHeight) { p.classList.add('wait'); seen.observe(p); } });
