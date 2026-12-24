@@ -270,6 +270,8 @@ a{color:inherit;text-underline-offset:.22em;text-decoration-thickness:1px}
 .btn{display:inline-block;background:var(--h18);color:var(--ink);padding:17px 28px;text-decoration:none;font-variant-numeric:tabular-nums;transition:background .2s}
 .btn:hover{background:var(--h17)}.btn:active{transform:translateY(1px)}
 .end small{margin-left:auto;font-size:15px;color:#AEB5CE}
+.end small a{display:inline-block;padding:6px 0;color:inherit;text-decoration:underline;text-underline-offset:.25em;transition:color .2s}
+.end small a:hover,.end small a:focus-visible{color:#fff}
 
 /* about */
 .about{display:grid;grid-template-columns:minmax(0,560fr) minmax(0,680fr);gap:40px clamp(32px,8.3vw,120px);padding:clamp(20px,2.4vw,36px) var(--pad) clamp(72px,8vw,120px)}
