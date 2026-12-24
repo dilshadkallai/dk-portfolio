@@ -76,8 +76,8 @@ a{color:inherit;text-underline-offset:.22em;text-decoration-thickness:1px}
 .work{padding-top:clamp(72px,7.6vw,112px)}
 .work{padding-bottom:clamp(72px,7.6vw,112px)}
 .work>h2{padding:0 var(--pad) clamp(28px,3vw,44px)}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;padding:0 var(--pad)}
-.card{position:relative;display:flex;flex-direction:column;aspect-ratio:1;overflow:hidden;border-radius:4px;background:#F1F1F2;color:#111;text-decoration:none}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;padding:0 var(--pad)}
+.card{position:relative;display:flex;flex-direction:column;overflow:hidden;border-radius:4px;background:#F1F1F2;color:#111;text-decoration:none}
 .card .art{flex:none;aspect-ratio:1936/1284;overflow:hidden}
 .card .art img{display:block;width:100%;height:100%;object-fit:cover;transition:scale .9s var(--ease)}
 .card:hover .art img{scale:1.025}
@@ -88,7 +88,7 @@ a{color:inherit;text-underline-offset:.22em;text-decoration-thickness:1px}
 .go{white-space:nowrap;text-decoration:underline;text-underline-offset:.22em;text-decoration-thickness:1px;transition:text-underline-offset .25s var(--ease)}
 .card:hover .go{text-underline-offset:.42em}
 /* an odd last card fills its row, picture beside words */
-@media(min-width:761px){.index .card:last-child:nth-child(odd){grid-column:1/-1;flex-direction:row;aspect-ratio:auto}.index .card:last-child:nth-child(odd) .art{width:64%}.index .card:last-child:nth-child(odd) .txt{align-self:end}}
+@media(max-width:1000px){.grid{grid-template-columns:1fr 1fr}}
 .all{padding:clamp(28px,3vw,44px) var(--pad) 0}
 .work.index{padding-top:clamp(20px,2.4vw,36px)}
 .work.index h1{padding:0 var(--pad)}
@@ -299,7 +299,7 @@ a{color:inherit;text-underline-offset:.22em;text-decoration-thickness:1px}
 .floor canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 .said{margin-top:clamp(28px,3vw,44px);padding-top:20px;border-top:1px solid var(--rule)}
 .said blockquote{margin:0 0 10px;font-size:20px;line-height:1.4;max-width:26em}.said figcaption{font-size:15px}
-.more .grid{grid-template-columns:repeat(3,1fr)}.more .card{aspect-ratio:auto}
+.more .grid{grid-template-columns:repeat(3,1fr)}
 .work.more{padding-top:0}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:20px clamp(24px,5vw,80px);padding:clamp(72px,8vw,120px) var(--pad) clamp(48px,5vw,76px)}
 .two h2{max-width:11em}.two p{max-width:32em;padding-top:8px}
@@ -316,7 +316,6 @@ a{color:inherit;text-underline-offset:.22em;text-decoration-thickness:1px}
   .intro{display:block}.acts1{margin-top:20px}
   .fix{row-gap:0}.fix .say{display:contents}.fix .stage{margin-top:clamp(56px,9vw,80px)}.fix .done{order:1}
   .post{grid-template-columns:1fr auto}.post p{grid-area:2/1/3/3}
-  .card{aspect-ratio:auto}
 }
 @media(max-width:760px){
   .nav{height:60px}
@@ -339,7 +338,6 @@ a{color:inherit;text-underline-offset:.22em;text-decoration-thickness:1px}
   .back{top:calc(100% + 10px);left:var(--pad);color:var(--ink)!important;padding:12px 0;transition:none}
   .grid,.more .grid,.about,.case-top,.two,.part,.next{grid-template-columns:1fr}
   .facts{grid-template-columns:1fr 1fr}
-  .card{aspect-ratio:auto}
   .rows>div{grid-template-columns:1fr}
   .post{grid-template-columns:1fr;padding-left:32px;padding-right:0}.post p{grid-area:auto}
   .pair{grid-template-columns:1fr}
