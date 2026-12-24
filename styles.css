@@ -662,3 +662,12 @@ a{color:inherit;text-underline-offset:.22em;text-decoration-thickness:1px}
 .prose li .link,.prose td .link{display:inline;padding:0}
 .post-top p span{white-space:nowrap}
 @media (max-width:600px){.post-cta .link{display:inline-block;margin-top:14px}.post-cta .btn{margin-right:0}}
+
+/* about */
+.signs{max-width:31em;margin:0;padding:0;list-style:none}
+.signs li{padding:14px 0;border-top:1px solid var(--rule)}.signs li:last-child{border-bottom:1px solid var(--rule)}
+.about .txt h2{max-width:15em;margin-top:52px}
+.proof{margin-bottom:22px}.proof small{display:block;font-size:15px;color:var(--muted);margin-top:4px}.proof .link{padding:0}
+.two .said+.said{margin-top:36px}.two .said{margin-top:0}
+.two .rows.three{margin-bottom:22px}
+.ways .points{grid-template-columns:1fr;gap:22px}
