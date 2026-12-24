@@ -85,8 +85,9 @@ a{color:inherit;text-underline-offset:.22em;text-decoration-thickness:1px}
 .sheet{position:absolute;inset:0}
 .card .art img{display:block;width:100%;height:100%;object-fit:cover;transition:scale .9s var(--ease)}
 .card:hover .art img{scale:1.025}
-.card .txt{flex:1;padding:clamp(18px,1.9vw,28px)}
-.card h3,.card h2{font-size:clamp(23px,2.15vw,34px);line-height:1.18;letter-spacing:-.018em;margin:6px 0 8px;text-wrap:balance}
+.card .txt{flex:1;container-type:inline-size;padding:clamp(18px,1.9vw,28px)}
+/* one line always: the longest title is 16em wide */
+.card h3,.card h2{font-size:min(clamp(23px,2.15vw,34px),100cqi/16.2);line-height:1.18;letter-spacing:-.018em;margin:6px 0 8px;max-width:none;white-space:nowrap}
 .card p{max-width:34em;font-size:clamp(16px,1.25vw,18px);line-height:1.45}
 .card .meta{font-size:15px}
 .go{white-space:nowrap;text-decoration:underline;text-underline-offset:.22em;text-decoration-thickness:1px;transition:text-underline-offset .25s var(--ease)}
@@ -583,7 +584,7 @@ a{color:inherit;text-underline-offset:.22em;text-decoration-thickness:1px}
 .case-top .at::after{right:auto;left:calc(100% + 10px);bottom:auto;top:50%;margin-top:-16px}
 @media (max-width:760px){.case-top .at::after{left:auto;right:0;top:auto;bottom:calc(100% + 8px)}}
 .at:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
-.card .at{float:right;margin:0 0 8px 16px}
+.card .at{float:right;margin:-12px 0 0 16px}.card .at,.card .at img{width:30px;height:auto}
 .case-top .tag:has(.at){display:flex;align-items:center;gap:14px}
 @media (prefers-reduced-motion:reduce){.at img,.at::after{transition:none}}
 .studio{color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.22em;transition:color .2s,text-underline-offset .25s var(--ease)}
