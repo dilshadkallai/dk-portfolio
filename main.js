@@ -78,7 +78,7 @@ if (day) {
   const lit = h => h >= 6 && h <= 18;
   const cols = Array.from({ length: 24 }, (_, h) => {
     const c = el('div', 'col' + (lit(h) ? ' lit' : ''));
-    c.style.background = `var(--h${h})`;
+    c.style.setProperty('--c', `var(--h${h})`);
     c.append(el('i', '', pad(h)));
     strip.append(c);
     return c;
@@ -103,12 +103,11 @@ if (day) {
   };
   headline(t);
 
-  let sweeping = 0;
   const draw = () => {
     const h = Math.floor(t / 60), at = momentAt(t);
     if (h !== shown) { cols[shown]?.classList.remove('on'); cols[h].classList.add('on'); cols[h].append(here); shown = h; day.style.setProperty('--act', h); }
     clock.textContent = hhmm(t);
-    if (!sweeping) headline(t);
+    headline(t);
     cols.forEach(c => c.classList.remove('has'));
     CITIES.forEach((c, i) => { const m = minutesIn(c.tz, at); labels[i].lastChild.textContent = hhmm(m); const col = cols[Math.floor(m / 60)]; col.append(labels[i]); col.classList.add('has'); });
     tip.hidden = !live; back.hidden = live;
@@ -124,21 +123,27 @@ if (day) {
     return Math.round((e.clientX - r.left) / r.width * DAY / 5) * 5;
   };
   let settle; addEventListener('resize', () => { day.classList.add('still'); clearTimeout(settle); settle = setTimeout(() => day.classList.remove('still'), 200); });
-  const say = slider(strip, { step: 15, get: () => t, set: m => { cancelAnimationFrame(sweeping); sweeping = 0; live = false; t = m; draw(); }, describe, pick,
+  const say = slider(strip, { step: 15, get: () => t, set: m => { live = false; t = m; draw(); }, describe, pick,
     label: 'Time in Kerala. Move it to see the time in other cities.', onDrag: on => day.classList.toggle('drag', on) });
   back.addEventListener('click', () => { live = true; t = homeNow(); draw(); say(); strip.focus({ preventScroll: true }); });
-  setInterval(() => { if (live && !sweeping && t !== homeNow()) { t = homeNow(); draw(); say(); } }, 1000);
+  setInterval(() => { if (live && t !== homeNow()) { t = homeNow(); draw(); say(); } }, 1000);
 
-  if (calm) draw();
-  else {                                       // on load, midnight runs forward to now
-    const end = t, start = performance.now(), ms = 1300;
-    const run = now => {
-      const k = Math.min(1, Math.max(0, (now - start) / ms));
-      t = Math.round(end * (1 - Math.pow(1 - k, 3)));
-      draw();
-      if (k < 1) sweeping = requestAnimationFrame(run); else { sweeping = 0; say(); }
-    };
-    t = 0; sweeping = 1; draw(); sweeping = requestAnimationFrame(run);
+  // The opening: the hours drop in one after another like a wave, then the current hour opens once and the times fade in.
+  // Every hour is already in its final place, so nothing flickers. On a phone the rows slide in from the left instead.
+  draw();
+  const ready = () => day.classList.add('day-ready');
+  if (calm) ready();
+  else {
+    const soft = 'cubic-bezier(.16,1,.3,1)', from = sideways.matches ? 'translateX(-101%)' : 'translateY(-101%)';
+    const wave = 1100, gap = 24, open = sideways.matches ? 700 : 850;           // one hour's drop, wait between hours, when now opens
+    const anims = cols.map((c, h) => c.animate([{ transform: from }, { transform: 'none' }], { duration: wave, delay: h * gap, easing: soft, fill: 'backwards' }));
+    const fade = (node, delay) => anims.push(node.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 700, delay, easing: 'ease-out', fill: 'backwards' }));
+    fade(here, open + 650); labels.forEach((l, k) => fade(l, open + 350 + k * 70)); fade(tip, open + 900);
+    day.classList.add('day-drop');
+    const timers = [setTimeout(() => day.classList.replace('day-drop', 'day-open'), open), setTimeout(() => finish(), open + 1700)];
+    const finish = () => { timers.forEach(clearTimeout); anims.forEach(a => a.finish()); day.classList.remove('day-drop', 'day-open'); ready(); };
+    strip.addEventListener('pointerdown', finish, { once: true, capture: true });   // touching it skips to the end
+    strip.addEventListener('keydown', finish, { once: true, capture: true });
   }
 }
 
