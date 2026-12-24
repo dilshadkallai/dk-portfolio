@@ -322,3 +322,85 @@ if (!calm && 'IntersectionObserver' in window) {
   }, { threshold: .15 });
   parts.forEach(p => { if (p.getBoundingClientRect().top > innerHeight) { p.classList.add('wait'); seen.observe(p); } });
 }
+
+// Home blog: sunlight through a window, on a dark wall
+(() => {
+  const wall = document.querySelector('.wl');
+  if (!wall) return;
+  const base = wall.querySelector('.wl-in');
+  const glow = document.createElement('div');
+  glow.className = 'wl-glow';
+  const lit = document.createElement('div');
+  lit.className = 'wl-lit';
+  lit.setAttribute('aria-hidden', 'true');
+  lit.inert = true;
+  const copy = base.cloneNode(true);
+  copy.querySelectorAll('h2,h3').forEach((h) => { // keep one set of headings in the page
+    const d = document.createElement(h.tagName);
+    d.setAttribute('role', 'presentation');
+    d.append(...h.childNodes);
+    h.replaceWith(d);
+  });
+  lit.append(copy);
+  wall.append(glow, lit);
+
+  const still = matchMedia('(prefers-reduced-motion: reduce)');
+  const rows = [...base.querySelectorAll('.wl-row')];
+  let W = 0, row = 0, top = 0, x = null, y = 0, hand = null, frame = 0;
+
+  // Short panes on top, tall ones below: the bar between them stays clear of the words.
+  // They lean the way low sun leans them
+  const panes = (cx, cy) => {
+    const phone = W < 760;
+    const w = phone ? W * 0.92 : Math.min(W * 0.74, 1300);
+    const h = row + top;
+    const cols = phone ? 2 : 3, gap = phone ? 5 : 9, lean = phone ? 0.1 : 0.26, drop = phone ? 0.03 : 0.04;
+    const pw = (w - gap * (cols - 1)) / cols, tall = [top - gap, row];
+    const at = (u, v) => `${(cx - w / 2 + u - (v - h / 2) * lean).toFixed(1)} ${(cy - h / 2 + v + (u - w / 2) * drop).toFixed(1)}`;
+    let d = '';
+    for (let c = 0; c < cols; c++) for (let r = 0; r < 2; r++) {
+      const u = c * (pw + gap), v = r * top, ph = tall[r];
+      d += `M${at(u, v)}L${at(u + pw, v)}L${at(u + pw, v + ph)}L${at(u, v + ph)}Z`;
+    }
+    return d;
+  };
+
+  // No hand on it: the light rests on the post nearest the middle of the screen
+  const rest = (r) => ({ x: W * (W < 760 ? 0.5 : 0.6), y: r.offsetTop + (r.offsetHeight - top) / 2 });
+  const goal = () => {
+    if (hand) return hand;
+    const mid = innerHeight * 0.52 - wall.getBoundingClientRect().top;
+    const far = (r) => Math.abs(r.offsetTop + r.offsetHeight / 2 - mid);
+    return rest(rows.reduce((a, r) => (far(r) < far(a) ? r : a)));
+  };
+  const draw = () => {
+    frame = 0;
+    const g = goal();
+    if (x === null || still.matches) { x = g.x; y = g.y; } else { x += (g.x - x) * 0.13; y += (g.y - y) * 0.13; }
+    lit.style.clipPath = `path("${panes(x, y)}")`;
+    glow.style.transform = `translate(${x.toFixed(1)}px,${y.toFixed(1)}px)`;
+    if (Math.abs(g.x - x) + Math.abs(g.y - y) > 0.4) wake();
+  };
+  const wake = () => { if (!frame) frame = requestAnimationFrame(draw); };
+  const measure = () => { W = wall.clientWidth; row = Math.max(...rows.map((r) => r.offsetHeight)) - 8; top = W < 760 ? 34 : 108; wake(); };
+
+  wall.addEventListener('pointermove', (e) => {
+    if (e.pointerType === 'touch') return;
+    const b = wall.getBoundingClientRect();
+    hand = { x: e.clientX - b.left, y: e.clientY - b.top };
+    wake();
+  });
+  wall.addEventListener('pointerleave', () => { hand = null; wake(); });
+  rows.forEach((r) => {
+    r.addEventListener('focus', () => {
+      if (r.matches(':focus-visible')) { hand = rest(r); wake(); }
+    });
+    r.addEventListener('blur', () => { hand = null; wake(); });
+  });
+  addEventListener('scroll', () => {
+    const b = wall.getBoundingClientRect();
+    if (!hand && b.top < innerHeight && b.bottom > 0) wake();
+  }, { passive: true });
+  new ResizeObserver(measure).observe(wall);
+  measure();
+})();
