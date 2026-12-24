@@ -33,7 +33,7 @@
   <button class="menu" type="button" aria-expanded="false" aria-controls="links">Menu</button>
   <nav id="links" aria-label="Main">
     <a href="work.html">Work</a>
-    <a href="services.html">Services</a>
+    <a href="services.html" aria-current="page">Services</a>
     <a href="blog.html">Blog</a>
     <a href="about.html">About</a>
     <a data-link="resume" href="#contact">Résumé</a>
@@ -41,8 +41,8 @@
   </nav>
 </header>
 <main id="main">
+<nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="index.html">Home</a></li><li><a href="services.html">Services</a></li><li aria-current="page">Healthcare website design</li></ol></nav>
 <section class="case-top">
-  <p class="muted tag"><a href="services.html">Services</a></p>
   <h1>Healthcare website design for clinics people can trust</h1>
   <p class="lead">I design websites for clinics, doctors and healthcare companies. People arrive worried, so the pages answer first and sell later.</p>
 </section>

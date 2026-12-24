@@ -33,7 +33,7 @@
   <button class="menu" type="button" aria-expanded="false" aria-controls="links">Menu</button>
   <nav id="links" aria-label="Main">
     <a href="work.html">Work</a>
-    <a href="services.html">Services</a>
+    <a href="services.html" aria-current="page">Services</a>
     <a href="blog.html">Blog</a>
     <a href="about.html">About</a>
     <a data-link="resume" href="#contact">Résumé</a>
@@ -41,8 +41,8 @@
   </nav>
 </header>
 <main id="main">
+<nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="index.html">Home</a></li><li><a href="services.html">Services</a></li><li aria-current="page">MVP and vibe-coded app cleanup</li></ol></nav>
 <section class="case-top">
-  <p class="muted tag"><a href="services.html">Services</a></p>
   <h1>MVP cleanup for apps you built fast with AI</h1>
   <p class="lead">You built a first version with Lovable, Cursor, Bolt, Claude or something like them. It works, but it doesn’t feel finished. I clean up the screens, the words and the front-end code.</p>
 </section>
