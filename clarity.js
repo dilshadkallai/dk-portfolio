@@ -19,7 +19,7 @@
     gtag('js', new Date());
     gtag('config', GA, { allow_google_signals: false, allow_ad_personalization_signals: false });
     var s = document.createElement('script'); s.async = true; s.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA; document.head.append(s);
-    document.addEventListener('click', function (e) { if (e.target.closest('a[href^="mailto:"]')) gtag('event', 'email_click'); });
+    document.addEventListener('click', function (e) { if (e.target.closest('a[href^="mailto:"]')) gtag('event', 'email_click'); if (e.target.closest('a[href^="https://cal.com/"]')) gtag('event', 'book_click'); });
   }
   function forget() { // Analytics leaves cookies behind, so clear them after a no
     document.cookie.split('; ').forEach(function (c) {
