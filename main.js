@@ -279,8 +279,8 @@ if (window.Lenis && !calm) {
   $('.skip').addEventListener('click', e => e.stopPropagation());   // keyboard users get there at once
 }
 
-/* 10. Reveal, in the Work section only, always from left to right. Each card opens on a block of colour, the colour
-       slides off to uncover the picture, then the words rise one line at a time and the sticker is stuck on last.
+/* 10. Reveal, in the Work section only, always from top to bottom. A block of colour drops down each card, then slides
+       off the bottom to uncover the picture. The words come down one line at a time and the sticker is stuck on last.
        Anything already on screen when the page opens stays put. Off for people who ask for less motion. */
 const REVEAL = { ms: 700, gap: 140, colours: ['#5AA3E6', '#F08A5D', '#1C2656'] };   // speed, wait between neighbours, one colour per column
 if (!calm && 'IntersectionObserver' in window) {
@@ -288,16 +288,16 @@ if (!calm && 'IntersectionObserver' in window) {
   const go = (el, frames, duration, delay, easing = out, fill = 'backwards') => el.animate(frames, { duration, delay, easing, fill });
   const title = (el, d) => {
     go(el, [{ clipPath: 'inset(0 0 100% 0)' }, { clipPath: 'inset(0 0 -20% 0)' }], REVEAL.ms, d);
-    go(el, [{ transform: 'translateY(60%)' }, { transform: 'none' }], REVEAL.ms, d);
+    go(el, [{ transform: 'translateY(-60%)' }, { transform: 'none' }], REVEAL.ms, d);
   };
   const card = (el, d, colour) => {
     const { ms } = REVEAL, art = el.querySelector('.art'), sheet = document.createElement('i');
     sheet.className = 'sheet'; sheet.style.background = colour; art.append(sheet);
-    go(el, [{ clipPath: 'inset(0 100% 0 0 round 4px)' }, { clipPath: 'inset(0 0 0 0 round 4px)' }], ms, d, both);
-    go(sheet, [{ transform: 'none' }, { transform: 'translateX(101%)' }], ms, d + ms * .6, both, 'both').finished.then(() => sheet.remove(), () => sheet.remove());
-    go(art.querySelector('img'), [{ transform: 'translateX(-7%) scale(1.22)' }, { transform: 'none' }], ms * 1.9, d + ms * .6);
+    go(el, [{ clipPath: 'inset(0 0 100% 0 round 4px)' }, { clipPath: 'inset(0 0 0 0 round 4px)' }], ms, d, both);
+    go(sheet, [{ transform: 'none' }, { transform: 'translateY(101%)' }], ms, d + ms * .6, both, 'both').finished.then(() => sheet.remove(), () => sheet.remove());
+    go(art.querySelector('img'), [{ transform: 'translateY(-9%) scale(1.22)' }, { transform: 'none' }], ms * 1.9, d + ms * .6);
     el.querySelectorAll('.txt > :not(.at)').forEach((line, i) =>
-      go(line, [{ opacity: 0, transform: 'translateY(26px)' }, { opacity: 1, transform: 'none' }], ms, d + ms * .75 + i * 80));
+      go(line, [{ opacity: 0, transform: 'translateY(-20px)' }, { opacity: 1, transform: 'none' }], ms, d + ms * .75 + i * 80));
     const at = el.querySelector('.at');
     if (at) go(at, [{ opacity: 0, transform: 'scale(1.9) rotate(24deg)' }, { opacity: 1, transform: 'none' }], 420, d + ms * 1.7, 'cubic-bezier(.3,1.5,.5,1)');
   };
