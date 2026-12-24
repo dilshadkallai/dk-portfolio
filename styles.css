@@ -89,6 +89,7 @@ a{color:inherit;text-underline-offset:.22em;text-decoration-thickness:1px}
 .card:hover .go{text-underline-offset:.42em}
 /* an odd last card fills its row, picture beside words */
 @media(max-width:1000px){.grid{grid-template-columns:1fr 1fr}}
+@media(min-width:761px) and (max-width:1000px){#work .card:last-child:nth-child(odd){grid-column:1/-1;flex-direction:row}#work .card:last-child:nth-child(odd) .art{width:50%}#work .card:last-child:nth-child(odd) .txt{align-self:end}}
 .all{padding:clamp(28px,3vw,44px) var(--pad) 0}
 .work.index{padding-top:clamp(20px,2.4vw,36px)}
 .work.index h1{padding:0 var(--pad)}
