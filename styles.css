@@ -675,3 +675,18 @@ a{color:inherit;text-underline-offset:.22em;text-decoration-thickness:1px}
 .two .said+.said{margin-top:36px}.two .said{margin-top:0}
 .two .rows.three{margin-bottom:22px}
 .ways .points{grid-template-columns:1fr;gap:22px}
+
+/* blog page: 3 x 5 cards. 14 posts, so the newest takes two places */
+.bgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.bcard{display:flex;flex-direction:column;gap:clamp(18px,1.7vw,26px);padding:clamp(18px,1.5vw,24px);border-radius:4px;background:var(--c);color:var(--ink);text-decoration:none}
+.bcard svg{display:block;width:100%;height:auto;transition:translate .35s var(--ease)}
+.bcard:hover svg{translate:0 -4px}
+.bcard span{font-size:15px}.bcard .nb{font-size:inherit;white-space:nowrap}
+.bcard h2{margin:6px 0 8px;font-size:clamp(23px,1.9vw,29px);line-height:1.17;letter-spacing:-.018em;text-wrap:balance;text-decoration:underline transparent;text-decoration-thickness:1.5px;text-underline-offset:.16em;transition:text-decoration-color .25s}
+.bcard:hover h2,.bcard:focus-visible h2{text-decoration-color:currentColor}
+.bcard p{font-size:clamp(16px,1.2vw,18px);line-height:1.45;text-wrap:pretty}
+.bcard:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+@media (min-width:1001px){.bcard:first-child{grid-column:span 2;flex-direction:row;align-items:center;gap:clamp(24px,3vw,44px)}.bcard:first-child svg{flex:0 0 56%;width:56%}.bcard:first-child h2{font-size:clamp(30px,3vw,46px);line-height:1.08;letter-spacing:-.026em}}
+@media (max-width:1000px){.bgrid{grid-template-columns:1fr 1fr}}
+@media (max-width:600px){.bgrid{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){.bcard svg{transition:none}.bcard:hover svg{translate:none}}
