@@ -1,7 +1,7 @@
 /* Microsoft Clarity, with a yes or no first. Visitors in Europe: nothing loads until they accept.
    Everyone else: it runs without cookies until they answer. Reject switches it off. Never shared for ads. */
 (function () {
-  var ID = 'zxppha5bmz', LIVE = ['dk-portfolio-amber.vercel.app'], KEY = 'clarity-choice', MONTHS = 9;
+  var ID = 'zxppha5bmz', LIVE = ['www.dilshadkallai.com', 'dilshadkallai.com', 'dk-portfolio-amber.vercel.app'], KEY = 'clarity-choice', MONTHS = 9;
   var europe = /^(Europe|Arctic)\/|^Atlantic\/(Azores|Canary|Faroe|Madeira|Reykjavik)$|^Asia\/(Nicosia|Famagusta)$|^Africa\/Ceuta$/;
   var live = LIVE.indexOf(location.hostname) > -1, zone = '', loaded = false, bar;
   try { zone = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) {}
