@@ -2,6 +2,9 @@
 @font-face{font-family:"Host Grotesk";src:url(fonts/host-grotesk-latin-ext-wght-normal.woff2) format("woff2");font-weight:300 800;font-display:swap;unicode-range:U+0100-02BA,U+1E00-1E9F,U+20A0-20C0}
 @font-face{font-family:"Host Grotesk";src:url(fonts/host-grotesk-latin-wght-normal.woff2) format("woff2");font-weight:300 800;font-display:swap}
 
+/* Arial, stretched to Host Grotesk's size, so nothing moves when the real font arrives */
+@font-face{font-family:"Host Fallback";src:local("Arial"),local("Liberation Sans"),local("Roboto");size-adjust:101.5%;ascent-override:100%;descent-override:31%;line-gap-override:0%}
+
 :root{
   color-scheme:light;
   --ink:#11152B; --muted:#5C6278; --rule:#D9DCE5; --haze:#F3F5F9; --white:#fff;
@@ -17,7 +20,7 @@
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 /* Lenis does the smoothing when it runs; the line above is the fallback */
 html.lenis{scroll-behavior:auto;height:auto}html.lenis body{height:auto}
-body{margin:0;background:var(--white);color:var(--ink);font:400 18px/1.52 "Host Grotesk",system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--white);color:var(--ink);font:400 18px/1.52 "Host Grotesk","Host Fallback",system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3,p,dl,dd,figure{margin:0}
 h1,.big{font-size:clamp(38px,6.67vw,104px);font-weight:400;line-height:1.02;letter-spacing:-.035em;text-wrap:balance}
 h2{font-size:clamp(36px,3.9vw,60px);font-weight:400;line-height:1.08;letter-spacing:-.025em;text-wrap:balance}
@@ -70,7 +73,7 @@ a{color:inherit;text-underline-offset:.22em;text-decoration-thickness:1px}
 .here{position:absolute;left:20px;bottom:18px;white-space:nowrap}
 .here span{display:block;font-size:clamp(22px,2.2vw,32px);line-height:1.2}
 .here b{display:block;margin-left:-.05em;font-weight:300;font-size:calc(var(--wide)*.345);line-height:1;letter-spacing:-.05em;font-variant-numeric:tabular-nums}
-.tip,.back{position:absolute;top:46px;left:calc(var(--act)*(100% - var(--wide))/23 + 20px);font:400 15px/1.4 "Host Grotesk",system-ui,sans-serif;transition:left .38s var(--ease)}
+.tip,.back{position:absolute;top:46px;left:calc(var(--act)*(100% - var(--wide))/23 + 20px);font:400 15px/1.4 "Host Grotesk","Host Fallback",system-ui,sans-serif;transition:left .38s var(--ease)}
 .tip{pointer-events:none}
 .back{background:none;border:0;padding:0 0 12px;color:inherit;text-decoration:underline;text-underline-offset:.25em;cursor:pointer}
 .day.drag .tip,.day.drag .back{transition-duration:.14s}
@@ -334,7 +337,8 @@ a{color:inherit;text-underline-offset:.22em;text-decoration-thickness:1px}
   /* the day turns on its side */
   .hero{min-height:0}
   .day{--wide:100%;min-height:0;display:block}
-  .strip{flex-direction:column;cursor:pointer;touch-action:manipulation}
+  /* 608px = 18 hours at 14, five city rows at 36, now at 176. Held from the start so the page below never jumps */
+  .strip{flex-direction:column;min-height:608px;cursor:pointer;touch-action:manipulation}
   .col,.col.on{width:100%;height:14px;transition:height .38s var(--ease)}
   .col.has{height:36px}.col.on{height:176px}
   .col>i{display:none}
