@@ -6,7 +6,7 @@ const SITE = {
   linkedin: 'https://www.linkedin.com/in/dilshad-kallai/',               // e.g. 'https://www.linkedin.com/in/...'
   resume: 'https://www.dropbox.com/scl/fi/la9vsyygiae0peryph19g/Dilshad-Kallai-Resume.pdf?rlkey=46im4wo431kgpbjezknn6cqz4&dl=1'                  // e.g. 'dilshad-kallai-resume.pdf'
 };
-const HOME = { name: 'Kerala', tz: 'Asia/Kolkata' };
+const HOME = { name: 'India', tz: 'Asia/Kolkata' };
 const CITIES = [
   // ask: the question that city gets in the headline
   { name: 'Sydney',  tz: 'Australia/Sydney', ask: 'Got an idea worth building?' },
@@ -34,10 +34,10 @@ function minutesIn(tz, date) {                 // minutes past midnight in that 
   return +p.find(x => x.type === 'hour').value * 60 + +p.find(x => x.type === 'minute').value;
 }
 const homeNow = () => minutesIn(HOME.tz, new Date());
-// the real moment when Kerala's clock shows m today, so daylight saving is always right
+// the real moment when India's clock shows m today, so daylight saving is always right
 const momentAt = m => new Date(Date.now() + (m - homeNow()) * 60000);
 
-// the visitor's own city, from their time zone; null when they share Kerala's clock or it can't be told
+// the visitor's own city, from their time zone; null when they share India's clock or it can't be told
 const VISITOR = (() => {
   const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
   if (!tz.includes('/') || tz.startsWith('Etc/')) return null;
@@ -124,7 +124,7 @@ if (day) {
   };
   let settle; addEventListener('resize', () => { day.classList.add('still'); clearTimeout(settle); settle = setTimeout(() => day.classList.remove('still'), 200); });
   const say = slider(strip, { step: 15, get: () => t, set: m => { live = false; t = m; draw(); }, describe, pick,
-    label: 'Time in Kerala. Move it to see the time in other cities.', onDrag: on => day.classList.toggle('drag', on) });
+    label: 'Time in India. Move it to see the time in other cities.', onDrag: on => day.classList.toggle('drag', on) });
   back.addEventListener('click', () => { live = true; t = homeNow(); draw(); say(); strip.focus({ preventScroll: true }); });
   setInterval(() => { if (live && t !== homeNow()) { t = homeNow(); draw(); say(); } }, 1000);
 
@@ -161,7 +161,7 @@ if (chart) {
   const open = (c, m) => { const l = minutesIn(c.tz, momentAt(m)); return l >= OFFICE[0] * 60 && l < OFFICE[1] * 60; };
 
   list.forEach(c => {
-    const shift = mod(minutesIn(c.tz, now) - base, DAY);         // city minus Kerala
+    const shift = mod(minutesIn(c.tz, now) - base, DAY);         // city minus India
     const row = c.row = el('div', 'row'), name = el('span', '', c.label), bar = el('div', 'bar');
     name.append(c.time = el('time'));
     for (let h = OFFICE[0]; h < OFFICE[1]; h++) for (const wrap of [0, DAY]) {
@@ -175,7 +175,7 @@ if (chart) {
   for (let h = 0; h < 24; h++) { const e = el('em', h % 6 ? '' : 'six', pad(h)); e.style.left = h / 24 * 100 + '%'; plot.append(e); }
   plot.append(pin); chart.append(plot);
 
-  // start on the time that suits the most cities while Kerala is awake
+  // start on the time that suits the most cities while India is awake
   let t = 1230, best = -1;
   for (let m = 480; m <= 1380; m += 30) { const n = list.filter(c => open(c, m)).length; if (n > best) { best = n; t = m; } }
 
@@ -185,9 +185,9 @@ if (chart) {
     list.forEach(c => { c.time.textContent = hhmm(minutesIn(c.tz, momentAt(t))); c.row.classList.toggle('in', open(c, t)); });
     mail.textContent = 'Email me about ' + hhmm(t);
     const body = `Hi Dilshad,\n\nCould we talk at ${hhmm(t)} your time${you ? ` (${hhmm(minutesIn(you.tz, momentAt(t)))} in ${you.name})` : ''}?\n\n`;
-    mail.href = `mailto:${SITE.email}?subject=${encodeURIComponent(`A call at ${hhmm(t)} Kerala time`)}&body=${encodeURIComponent(body)}`;
+    mail.href = `mailto:${SITE.email}?subject=${encodeURIComponent(`A call at ${hhmm(t)} Indian time`)}&body=${encodeURIComponent(body)}`;
   };
-  slider(plot, { step: 30, get: () => t, set: m => { t = m; draw(); }, label: 'Pick a time for a call, in Kerala time',
+  slider(plot, { step: 30, get: () => t, set: m => { t = m; draw(); }, label: 'Pick a time for a call, in Indian time',
     describe: () => `${HOME.name} ${hhmm(t)}. ` + list.map(c => `${c.name} ${hhmm(minutesIn(c.tz, momentAt(t)))}${open(c, t) ? ', at work' : ''}`).join('. '),
     pick: e => { const r = plot.getBoundingClientRect(); return Math.round((e.clientX - r.left) / r.width * 48) * 30; } });
   draw();
